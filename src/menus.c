@@ -34,6 +34,9 @@ static int s_mag_lv0, s_mag_lv1;   // results: the equipped MAG's level before /
 #define HOT_PREV 100   // shop: the < > arrows that switch character
 #define HOT_NEXT 101
 static float s_t;
+// after a run the menus play one of these: PSO's shop, its Valentine, Easter and Halloween lobbies
+static const char *const s_after_songs[] = { "chaoticbar.adx", "valentine.adx", "easter.adx", "weirdnight.adx" };
+static int s_after_run = -1;   // which one, until the title screen or the next run; -1 = the usual menu music
 static double s_ragol_t;   // the planet's own clock: never starts over, so it keeps turning between screens and through a run
 static RunConfig s_cfg;
 static int s_new_unlock;
@@ -781,9 +784,10 @@ void menus_update(const Input *in, float dt)
         go(M_HUB);
         return;
     }
-    // music as in PSO: TITLE on the title screen, ADVR (its front-end menu theme) on every menu; the run picks its own
-    if (s_mode == M_TITLE) audio_music("title.adx");
-    else if (s_mode != M_RUN) { audio_music("menu.adx"); audio_music_volume(150); }   // PSO front-end menus play ADVR
+    // music as in PSO: TITLE on the title screen, ADVR (its front-end menu theme) on every menu; the run picks its own.
+    // After a run, from its results on: one of PSO's shop and holiday lobby songs instead
+    if (s_mode == M_TITLE) { s_after_run = -1; audio_music("title.adx"); }
+    else if (s_mode != M_RUN) { audio_music(s_after_run < 0 ? "menu.adx" : s_after_songs[s_after_run]); audio_music_volume(150); }
     // generic menu sounds (the shop, the difficulty list and the options screen make their own)
     if (s_mode != M_RUN && s_mode != M_TITLE && s_mode != M_OPTIONS && s_mode != M_RECIPES) {
         if (in->up || in->down || in->left || in->right) audio_sfx(SFX_MOVE);
@@ -883,6 +887,10 @@ void menus_update(const Input *in, float dt)
         if (gr) {
             const RunResult *r = game_result();
             if (s_demo) { s_demo = 0; g_autoplay = 0; s_cfg = s_demo_saved; go(M_TITLE); break; }   // demo runs never count
+            {   // the menus' next song: any of them but the last one
+                static int last = -1; int n = (int)ARRAY_LEN(s_after_songs), k = last < 0 ? rng_int(n) : (last + 1 + rng_int(n - 1)) % n;
+                s_after_run = last = k;
+            }
             g_save.meseta += r->meseta;
             pssp_run(r->meseta, r->cleared, s_cfg.area, r->diff);   // PSO reward tokens (only when PSO started the game)
             {   // the equipped MAG keeps the EXP it earned (capped at Lv200)

@@ -75,7 +75,9 @@ every job the edit can touch (when unsure, `--all --out <dir>` and `atlasdiff` s
 `node tools/sprites.js` alone still works (one process, everything, single core: much slower).
 
 The music is copied from the PSO disc (`../../dvd/adx`) into `assets/`: `title.adx` (TITLE), `city.adx` (CITY),
-`forest.adx` (FOREST_B), `dragon.adx` (DRAGON) and `menu.adx` (ADVR, which PSO plays on every front-end menu; TITLE only on the title screen). ADX block scale = stored value + 1 (CRI format). Same personal-use rule as the sprites.
+`forest.adx` (FOREST_B), `dragon.adx` (DRAGON) and `menu.adx` (ADVR, which PSO plays on every front-end menu; TITLE only on the title screen).
+The menus after a run pick one of `chaoticbar.adx` (SHOP), `valentine.adx` (Valentine), `easter.adx` (Easter) and `weirdnight.adx` (HALLOWEEN), until the
+title screen or the next run; `RS_MUSICLOG=1` prints which song starts (PC). ADX block scale = stored value + 1 (CRI format). Same personal-use rule as the sprites.
 
 ## Releasing
 

@@ -1,8 +1,8 @@
 RAGOL SURVIVORS - PATCH NOTES
 
 
-Version 1.0.1 (2026-12-26) - Title screen
-=========================================
+Version 1.0.1 (2026-12-26) - Title screen and menu music
+========================================================
 
 - The line under the logo now reads "A fan-made Survivor-like inspired by
   Phantasy Star Online".
@@ -10,6 +10,9 @@ Version 1.0.1 (2026-12-26) - Title screen
   and that SEGA is not affiliated with this game.
 - The top right shows the version and where you play: PC, XBOX or PSSP.
 - The demo button hint moved to the bottom center.
+- After a run, the menus play one of four other PSO songs: Chaotic Bar
+  (the shop's), Valentine, Easter or Weird Night. The usual menu music is
+  back once you return to the title screen.
 
 
 Version 1.0.0 (2026-12-25) - The full release

@@ -656,6 +656,10 @@ void audio_sfx(int id) { audio_sfx_ex(id, 256, 1.0f, 0); }
 
 void audio_music(const char *name)
 {
+#ifndef NXDK
+    static char logged[32];   // test: which song starts (also in bot runs, which have no sound)
+    if (getenv("RS_MUSICLOG") && strcmp(logged, name ? name : "none")) { snprintf(logged, sizeof logged, "%s", name ? name : "none"); printf("music %s\n", logged); }
+#endif
     if (!s_ok) return;
     if (name && !strcmp(name, s_music_name) && s_adx.f) return;
     lock();
