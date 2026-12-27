@@ -1,6 +1,14 @@
 RAGOL SURVIVORS - PATCH NOTES
 
 
+Version 1.0.2 (2026-12-27) - Ultimate boss rooms
+=================================================
+
+- Ultimate: Vol Opt's front no longer has black parts, and the screens in
+  its room hang a little higher, as in the other difficulties.
+- Ultimate: Sil Dragon's arena is now a wide oval, like the Dragon's.
+
+
 Version 1.0.1 (2026-12-26) - Title screen and menu music
 ========================================================
 

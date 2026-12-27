@@ -19,11 +19,12 @@ const MON = R.decodeXVM(gsl('gsl_boss03.gsl', 'fe_obj_vo_momitor.xvm')), B3 = R.
 const M1 = R.decodeXVM(fs.readFileSync(path.join(DVD, 'scene', 'map_machine01.xvm')));
 
 // model -> RGBA sprite of a given height (px) at a pitch; background keyed out
-function sprite(model, tex, { njm, frame = 0, pitch = 40, yaw = 0, h = 100, texMap } = {}) {
+function sprite(model, tex, { njm, frame = 0, pitch = 40, yaw = 0, h = 100, texMap, triMap } = {}) {
   let tris;
   if (model.endsWith('.xj')) tris = mapObj.tris(chunk(VO[model], 'NJCM'), 0);
   else { let c = chunk(VO[model], 'NJCM'); if (njm) c = posed(c, readMotion(VO[njm]), frame); tris = R.buildTriangles(c, 0); }
   if (texMap) tris = tris.map(t => ({ ...t, tex: texMap(t.tex) }));
+  if (triMap) tris = tris.map(triMap);
   const p = pitch * Math.PI / 180, cc = Math.cos(p), s = Math.sin(p), ya = yaw * Math.PI / 180, cy = Math.cos(ya), sy = Math.sin(ya);
   let tt = tris.map(t => ({ ...t, p: t.p.map(v => { let x = v[0], y = v[1], z = v[2]; [x, z] = [x * cy - z * sy, x * sy + z * cy]; return [x, y * cc - z * s, y * s + z * cc]; }) }));
   let mn = [1e9, 1e9], mx = [-1e9, -1e9]; for (const t of tt) for (const v of t.p) for (let i = 0; i < 2; i++) { mn[i] = Math.min(mn[i], v[i]); mx[i] = Math.max(mx[i], v[i]); }
@@ -155,11 +156,12 @@ function smallScreen(st) {   // round 5: no light outline - the big screen's dar
     if (st === 'broke') { const t = samp(tx, 30 + u * 196, 90 + w * 60); return t[3] > 100 ? [t[0] * 0.8, t[1] * 0.85, t[2] * 0.9] : [8, 10, 12]; }
     const t = samp(tx, (px - 3) * SCAN_K, (py - 3) * SCAN_K); return [t[0], t[1], t[2]]; };
 }
+const SCR_LIFT = 8;   // round 7 (user 2026-12-14): screens raised; 15 px was too much, halfway between (user)
 function screens(img, a, b, st) {
   SCAN_K = blueScr.h / ((WH - 22 - 64) * 0.8);
-  onWall(img, a, b, 0.25, 0.75, 64, WH - 22, fromSprite(st === 'red' ? redFace : st === 'broke' ? monBroke : monBlue));
+  onWall(img, a, b, 0.25, 0.75, 64 + SCR_LIFT, WH - 22 + SCR_LIFT, fromSprite(st === 'red' ? redFace : st === 'broke' ? monBroke : monBlue));
   const L0 = 0.22, L1 = 0.78, gap = 0.014, w1 = (L1 - L0 - 2 * gap) / 3.3, w2 = w1 * 1.3;   // middle one 30% wider
-  [[L0, L0 + w1], [L0 + w1 + gap, L0 + w1 + gap + w2], [L1 - w1, L1]].forEach(([t0, t1]) => onWall(img, a, b, t0, t1, 18, 50, smallScreen(st)));
+  [[L0, L0 + w1], [L0 + w1 + gap, L0 + w1 + gap + w2], [L1 - w1, L1]].forEach(([t0, t1]) => onWall(img, a, b, t0, t1, 18 + SCR_LIFT, 50 + SCR_LIFT, smallScreen(st)));
 }
 const pilTex = R.decodeXVM(VO['me5p01_y_all.xvm']);
 const pillar = trimmed(sprite('me5p01_y_all.nj', pilTex, { h: 104, njm: 'wait_me5p01_y_all.njm' }));
@@ -168,7 +170,18 @@ const pillar = trimmed(sprite('me5p01_y_all.nj', pilTex, { h: 104, njm: 'wait_me
 const pillarRed = { ...pillar, px: Uint8Array.from(pillar.px) };
 for (let k = 0; k < pillarRed.px.length; k += 4) { const r = pillarRed.px[k], g = pillarRed.px[k + 1], b = pillarRed.px[k + 2];
   if (b > r + 25) { const l = Math.max(g, b); pillarRed.px[k] = Math.min(255, l * 1.1 + 25); pillarRed.px[k + 1] = l * 0.2; pillarRed.px[k + 2] = l * 0.16; } }
-const body = trimmed(sprite('me5p02_y_all.nj', R.decodeXVM(VO['me5p02_y_all.xvm']), { h: 250, njm: 'wait_me5p02_y_all.njm' }));
+// round 7 (user: "the front of Vol Opt has no black parts"): the front pod's nodes 63 + 68 are a black/white light mask in a
+// blue material (PSO adds it as glow over the red armour under it); drawn as paint it hid the armour and read black. So:
+// pass 1 without them (transparent), pass 2 only their blue light with everything else as a black occluder, added on.
+const body = (() => {
+  const tex = R.decodeXVM(VO['me5p02_y_all.xvm']), nt = tex.length, GLOW = [63, 68];
+  const clear = { w: 1, h: 1, px: new Uint8Array(4) }, black = { w: 1, h: 1, px: new Uint8Array([0, 0, 0, 255]) }, tx = tex.concat([clear, black]);
+  const o = { h: 250, njm: 'wait_me5p02_y_all.njm' };
+  const base = sprite('me5p02_y_all.nj', tx, { ...o, triMap: t => GLOW.includes(t.node) ? { ...t, tex: nt, alpha: true } : t });
+  const glow = sprite('me5p02_y_all.nj', tx, { ...o, triMap: t => GLOW.includes(t.node) ? { ...t, alpha: false, dif: [40, 190, 255, 255] } : { ...t, tex: nt + 1, alpha: false } });
+  for (let k = 0; k < base.px.length; k += 4) if (glow.px[k + 3] && base.px[k + 3]) for (let q = 0; q < 3; q++) base.px[k + q] = Math.min(255, base.px[k + q] + glow.px[k + q] * 1.15);
+  return trimmed(base);
+})();
 const missile = trimmed(sprite('me5p02_y_missile.nj', R.decodeXVM(VO['me5p02_y_missile.xvm'] || Buffer.alloc(0)), { h: 22, pitch: 70 }));
 // the red screen = the red monitor with the face centred in its lit (red) area, scaled to fit it (round 5)
 const scrBox = (() => { let x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0; for (let j = 0; j < monRed.h; j++) for (let i = 0; i < monRed.w; i++) { const k = (j * monRed.w + i) * 4;

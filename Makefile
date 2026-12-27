@@ -12,6 +12,9 @@ CFLAGS += -O2 -Wall -Wno-unused-function -I$(NXDK_DIR)/lib/pbkit $(XDEFS)
 
 include $(NXDK_DIR)/Makefile
 
+# a changed header recompiles everything: the .d files name C:/..., make knows the same files as /c/..., so they never match
+$(OBJS): $(wildcard $(PROJ)/src/*.h)
+
 # copy the generated sprite atlas (if present) next to default.xbe
 ASSET_FILES := $(wildcard $(PROJ)/assets/*.dat $(PROJ)/assets/ground_*.bmp $(PROJ)/assets/arena_*.bmp $(PROJ)/assets/*.adx)
 TARGET += $(OUTPUT_DIR)/assets/.stamp

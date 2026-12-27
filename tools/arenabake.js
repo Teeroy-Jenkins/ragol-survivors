@@ -1,6 +1,6 @@
 // Bakes the Forest boss arena (PSO's Dragon room, map_boss01) into one image the game draws like the field maps
 // (user 2026-12-12: bake the background; keep the original's dark dirt + rock look; mind the 40 deg perspective).
-//   node tools/arenabake.js [--dvd <dir>] [--preview <dir>] [--out <dir>]    env AR_RX / AR_RY = pit radii (screen px)
+//   node tools/arenabake.js [--dvd <dir>] [--preview <dir>] [--out <dir>]    env AR_RX / AR_RY = pit radii (screen px; the game's oval, also on Ultimate, unless given)
 // The pit: an organic rim that only bulges OUTWARD from the collision ellipse (RX, RY; the game clamps to that),
 // the far half rises as a cliff face ARENA_WALL_H px tall, the plateau around it is rock seen from above with a lit
 // lip and a dark seam. Ground (floor, plateau) is read squashed by the camera (depth x0.643 on screen); the cliff
@@ -18,7 +18,7 @@ const R = require(path.join(ROOT, '_npc_previews', 'tools', 'render.js'));
 let tb = R.decodeXVM(fs.readFileSync(path.join(DVD, 'scene', 'map_boss01.xvm')));
 // Ultimate (env ULT=1, ULTIMATE_PLAN.md Task 5): Sil Dragon's room is PSO's snowfield (map_aboss01): rock = ice cliff (tex 10), floor = snow ice (tex 6)
 if (process.env.ULT) { const u = R.decodeXVM(fs.readFileSync(path.join(DVD, 'scene', 'map_aboss01.xvm'))); tb = tb.slice(); tb[1] = u[10]; tb[10] = u[6]; tb.top = u[6]; }   // tb.top: the plateau seen from above is snow, not the ice-cliff face (user 2026-12-20: mind the angle)
-const RX = +(process.env.AR_RX || 540), RY = +(process.env.AR_RY || 540), H = 130;   // H = common.h ARENA_WALL_H
+const RX = +(process.env.AR_RX || 673), RY = +(process.env.AR_RY || 433), H = 130;   // H = common.h ARENA_WALL_H
 const SYG = 1 / 0.643;
 // camera reach (game.c: x0 - 60 .. x0 + 2RX + 60, y0 - H - 30 .. y0 + 2RY + 50) + the 854x480 view... the camera's
 // top-left is clamped there, so the image spans [cx - RX - 60, cx + RX + 60] x [cy - RY - H - 30, cy + RY + 50]
