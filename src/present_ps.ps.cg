@@ -1,0 +1,9 @@
+// Xbox GPU present (xgpu.c): one nearest-filtered texel per screen pixel
+struct vOut {
+	float4 tex0 : TEXCOORD0;
+};
+
+float4 main(vOut I, uniform sampler2D frame) : COLOR
+{
+	return tex2D(frame, I.tex0.xy);
+}

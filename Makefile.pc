@@ -1,0 +1,17 @@
+# Windows test build (MSYS2 MinGW64 + SDL2). Same game code as the Xbox build.
+SRCS = src/main.c src/audio.c src/gfx.c src/data.c src/game.c src/menus.c src/recipes.c src/pssp.c src/pcpaths.c src/rgpu.c
+CFLAGS = -O2 -g -Wall -Wno-unused-function $(shell sdl2-config --cflags)
+LIBS = $(subst -mwindows,,$(shell sdl2-config --libs)) -lm
+
+# 0.9.7: exe icon (src/ragol.ico, made by tools/exeicon.js), linked into both exes as a resource
+ICON_OBJ = src/ragol_res.o
+
+ragol_pc.exe: $(SRCS) $(wildcard src/*.h) $(ICON_OBJ) Makefile.pc
+	gcc $(CFLAGS) -o $@ $(SRCS) $(ICON_OBJ) $(LIBS) -lshell32 -lole32
+
+# Portable build for sharing: no console window, libgcc static, no debug info (-s: it holds the builder's folder names); tools/portable.sh packages it with the DLLs + assets
+RagolSurvivors.exe: $(SRCS) $(wildcard src/*.h) $(ICON_OBJ) Makefile.pc
+	gcc $(CFLAGS) -s -static-libgcc -o $@ $(SRCS) $(ICON_OBJ) $(shell sdl2-config --libs) -lm -lshell32 -lole32
+
+$(ICON_OBJ): src/ragol.rc src/ragol.ico
+	windres -i src/ragol.rc -o $@

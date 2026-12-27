@@ -1,0 +1,18 @@
+// Xbox GPU present (xgpu.c): the quad comes in screen pixels, passed straight through
+struct vIn {
+	float4 tex : TEXCOORD0;
+	float4 pos : POSITION;
+};
+
+struct vOut {
+	float4 pos  : POSITION;
+	float4 tex0 : TEXCOORD0;
+};
+
+vOut main(vIn I)
+{
+	vOut result;
+	result.pos  = I.pos;
+	result.tex0 = I.tex;
+	return result;
+}

@@ -1,0 +1,1339 @@
+RAGOL SURVIVORS - PATCH NOTES
+
+
+Version 1.0.1 (2026-12-26) - Title screen
+=========================================
+
+- The line under the logo now reads "A fan-made Survivor-like inspired by
+  Phantasy Star Online".
+- The bottom left says that Phantasy Star Online is a property of SEGA,
+  and that SEGA is not affiliated with this game.
+- The top right shows the version and where you play: PC, XBOX or PSSP.
+- The demo button hint moved to the bottom center.
+
+
+Version 1.0.0 (2026-12-25) - The full release
+=============================================
+
+New look
+- Ragol, the planet behind the title and the main menu, is new: a turning
+  globe with oceans, land, ice caps and drifting clouds.
+- Your character shimmers through enemies standing in front of you, and
+  enemies flash more softly when hit.
+
+Shield (Resta, Snow Queen, Sacred Cloth)
+- Healing at full HP turns into half as much shield as before.
+- The shield holds up to 10% of your max HP with Resta Lv1, 35% with Lv8
+  and 50% with Resta Lv.30 or Snow Queen (was 15%, 34% and 45%).
+- New: once your shield breaks, you can't gain a new one for 3 seconds. A
+  small plate under the player window shows the time left.
+- Sacred Cloth is reworked: a kill gives you 1% of your max HP as
+  shield, at most once every 0.5 seconds. Its levels raise the shield
+  limit from 10% to 35%. It no longer makes techniques and traps last
+  longer.
+- Morning Prayer: 2% per kill and a 50% limit. Holiness Armor does the
+  same.
+- All of them fill the same shield; the higher limit counts.
+
+Balance
+- Bosses deal less damage: Normal -13%, Hard -11%, Very Hard -25%,
+  Ultimate -31%.
+- Dragon: fire breath -29% damage, touching it -30%, its dive +10%.
+- Nothing can kill you from full HP in one hit any more: a single hit
+  from any enemy or boss takes at most 90% of your max HP. This goes for
+  every character, in Endless too.
+- Dark Falz, Ultimate: the slash and Grants of his last form deal about
+  65% less damage in all.
+- A shot or blast now hits a boss once. It could hit again every frame,
+  more often at a high frame rate, so strong builds beat bosses too fast.
+  Boss fights last 5-8% longer with a normal build, and up to half again
+  as long with a maxed one.
+- Resta and Snow Queen heal 7% less.
+- Saber: damage 24 -> 25. Dagger: 12 -> 15. Gifoie: 22 -> 20.
+- The Photon Blast gauge stops while the clock stands still. Waiting at
+  the boss portal used to fill it for free.
+
+Performance
+- Big crowds are lighter to run, most of all in the Forest.
+- PC: De Rol Le's room draws many times faster on computers where the
+  game can't use the graphics card.
+
+Fixes
+- HP bar: the part you lose shows red and shrinks away again. With HP
+  regeneration (Regenerate Gear, Heavenly/HP) it used to stay red. Under
+  30% HP, where the bar itself is red, the lost part is pale.
+- When a Pofuilly Slime splits, both halves appear where it stood.
+- A shot in the air could fly through a boss or an elite enemy that had
+  just appeared without hurting it.
+- Fallen Dubchics no longer get up again inside the boss room.
+- The magenta line round the Dark Falz arena is gone.
+- Xbox: numbers from 100,000 up showed only "k" or "M" on the results
+  screen and in Records.
+- PC: a run pauses when you switch to another window.
+- PC: the mouse pointer hides when you haven't moved it for 2 seconds.
+- Sparkles no longer pile up while the game is paused.
+- Clear save data can be held with the mouse.
+- X and Esc end the title screen demo.
+- Barta Lv.30 and Megid Lv.30: the texts say what they really do.
+- The pause menu says "1 kill", not "1 kills".
+
+
+Version 0.9.9.4 (2026-12-25) - Hits, red boxes and screen shapes
+================================================================
+
+Screen (PC)
+- Fullscreen fills ultrawide (21:9), 16:10 and 3:2 monitors by itself.
+  Wider screens show more of the field to the left and right, taller
+  ones more above and below you. Nothing is stretched, and 16:9 looks
+  the same as before.
+- The window can be dragged to any size or maximised, also during a run.
+  The game remembers it for the next start.
+- Screens squarer than 3:2 or wider than 21:9 keep black bars.
+
+Weapons
+- Attacks no longer miss enemies standing right beside you. Weapons with
+  a direction used to aim a little too high, and hits on the edge of an
+  enemy level with you often didn't count. Katana, Twin Swords, Dagger
+  and Mechgun gain the most. Boss fights are about as long as before.
+- Area attacks hit every enemy in reach. They used to stop at 32 to 96
+  enemies, so wide weapons are stronger in the biggest late crowds.
+- Flame Barrier works like Barrier now: it bursts when an enemy gets
+  close, then recharges. 4 s at Lv1, 0.8 s at Lv8 (it used to pulse every
+  0.6 s). The burst pushes enemies about three times as far. The ring on
+  the ground and the icon light up when it is ready. The same goes for
+  Red Ring and Luminous Field.
+- Zonde and Storm Wand: Indra strike the nearest enemies instead of random
+  ones, and go for a red box runner first when one is fairly close. The
+  strikes of one cast spread out instead of landing on top of each other.
+- Gifoie: damage 18 -> 22.
+- Storm Wand: Indra: damage 50 -> 55.
+- Damage Trap: damage 10 -> 18. Confuse Trap: 18 -> 12.
+- Rabarta: damage 54 -> 48. Barta: 59 -> 56.
+- Zonde: damage 25 -> 26. Freeze Trap: 11 -> 10.
+- FOnewm: each element's +2% technique area lasts 1 s (was 3 s).
+
+Red boxes
+- Red box runners (Al Rappy, Pouilly Slime, Sinow Gold, La Dimenian) now
+  come at a steady pace in every stage: enough for about 12 red boxes
+  before 8:00 (Mine and Ruins 14) and 4 to 6 more by 15:00, if you catch
+  them all. Luck adds a few.
+- A runner that gets away may be gone for good: another one comes for it
+  15% of the time if you chased it, 60% if you didn't.
+- Mine: Sinow Gold is a little slower and tires, so it blinks less and
+  less often.
+
+Enemies
+- Bosses deal more damage: Normal +45%, Hard +13%, Very Hard +9%.
+  Ultimate is unchanged.
+- Other enemies deal 3% less damage on Ultimate.
+- Enemies gain a little more HP over the course of a run.
+- Endless: enemy HP grows faster, and much faster in ENDLESS+ (+35% per
+  minute, was +15%).
+- Delsaber: now and then a leap showed its landing ring to the end and
+  then didn't cut.
+
+Performance
+- Baranz Launcher and the other exploding weapons are much lighter to
+  draw, with the same look. On Xbox, heavy fights keep more of your own
+  effects on screen.
+
+Fixes
+- Text: letters no longer touch or look cramped, such as "Reroll" in the
+  MAG menu. The gaps between letters are even in all fonts now.
+- PC: the mouse wheel scrolls the recipe list under the pointer. It used
+  to react too far to the left.
+- PC: the title screen demo no longer switches fullscreen off.
+- The results screen and Records name the enemy that really killed you.
+- Storm Wand: Indra's text gives the right number of chained enemies (4).
+- The difficulty list starts on the last difficulty you played, also
+  after a restart.
+- The title screen demo only shows characters you have unlocked, and it
+  can no longer find MAG cells for you.
+- Xbox: some effects could go missing for a moment when a strong Baranz
+  Launcher build filled the screen with explosions.
+
+
+Version 0.9.9.3 (2026-12-24) - Refinement pass
+==============================================
+
+Changes
+- Gillchics and Dark Gunners now fire a short blue laser, as in PSO. It
+  is much smaller and about 15% slower. The damage is the same.
+- Gillchics and Dark Gunners only start to aim while they are on your
+  screen.
+- Dubswitches are easier to find: yellow arrows with a "!" at the edge
+  of the screen point to the nearest three.
+- All arrows at the edge of the screen are easier to read, and they no
+  longer sit under the clock.
+- Once the boss portal is open, Monests, Bulclaws and Dubswitches make no
+  more enemies. Enemies that can't move no longer keep the clock running.
+- Enemies gain a little less HP over the course of a run.
+- Main menu: the card tells you to survive until the boss portal opens.
+
+Fixes
+- Xbox: parts of the Materials page could go missing.
+- Xbox: numbers with decimals were missing or wrong in some texts, like
+  "+% technique damage" on the Materials page and the damage in the
+  Photon Blast menu.
+- Endless Forest: the boss bar goes to another living Dragon when one of
+  them is beaten.
+- Clear save data keeps your FPS limit, Screen shake and Effects opacity
+  options.
+- Menus and the "PB ready" bar are quicker to draw.
+
+
+Version 0.9.9.2 (2026-12-24) - Refinement pass
+==============================================
+
+Changes
+- Red boxes list every recipe that is ready, not just four. Long lists
+  scroll.
+- The run clock stops once a boss is beaten and goes on when you leave
+  the arena.
+- Dark Falz: the clock now runs during the fight, so his defeat time and
+  your DPS are right. He gets a little stronger the longer the fight
+  lasts, like the other bosses. Boss times from before are kept.
+- Main menu: the card shows the stage you played last and its boss.
+- MAG menu: the next unlock now stands centred under the list of
+  unlocks, and the lines are evenly spaced.
+- Records: the Longest Run grid lines up with the numbers above it.
+
+Fixes
+- Hildebears threw more fireballs at high frame rates and fewer at low
+  ones. The pull on pickups and the way enemies push each other apart
+  also changed a little with the frame rate.
+- Ice attacks you dodge or block no longer slow you down.
+- Dark Falz: a blast he had already marked no longer goes off while he
+  changes form.
+- Results: "Healed" counts Leilla, Spirit Garment and HP regeneration.
+- Results: the line about new appearances names the right key on
+  keyboard.
+- Difficulty screen: the unlock text no longer runs out of its window.
+- Slightly faster in crowded stages with walls.
+
+
+Version 0.9.9.1 (2026-12-24) - Refinement pass
+==============================================
+
+Changes
+- Red boxes: "1-3 random levels" gives more. 1 level is now the rarest
+  result (20%), 2 levels 50%, 3 levels 30%. It was 63 / 34 / 3%. Luck
+  still raises the odds.
+- Banish only works on new items and units, not on ones you already
+  hold. As before, it lasts for the current run.
+- Banish and Reroll turn grey when they can't do anything right now.
+- Results and Run History: a weapon that did less than 1% of the damage
+  shows its share with one decimal, like 0.6%.
+- MAG menu: the line naming the MAG's look is gone.
+- Hits push enemies back harder, heavy knockback attacks most of all.
+
+Fixes
+- Dying on the same moment a red box reached you opened the box and let
+  the run go on with 0 HP.
+- Reroll was used up even when there was nothing else to offer.
+- A few pixels of the foam in front of De Rol Le were almost invisible.
+
+
+Version 0.9.9.0 (2026-12-24) - Phantasy Star Online link
+========================================================
+
+Phantasy Star Online (Xbox)
+- Ragol Survivors is now a quest in Phantasy Star Singleplayer and its
+  co-op version: "Survivors of Ragol", in the Hunter's Guild under VR.
+- Started from there, Exit takes you back to Phantasy Star Online.
+- Your runs earn reward tokens for the character who took the quest. Dr.
+  Montague on Pioneer 2 (Episode 1) trades each one for a gift.
+- Every run counts, failed and abandoned ones too: the more Meseta you
+  earn, the better. Clears add extra, more for later stages and higher
+  difficulties. Progress short of a token is lost when you leave.
+- Tokens are kept after every run, so switching off doesn't lose them.
+
+Everything else
+- Started on its own, on Xbox or PC, the game plays as in 0.9.8.4.
+  Saves are the same.
+
+
+Version 0.9.8.4 (2026-12-23) - MAG run options, Foie, Photon Blasts
+===================================================================
+
+MAGs
+- Rerolls, rare rerolls, banishes and Skip now come from your MAG's
+  level instead of a character's materials. Every character that carries
+  the MAG gets them.
+- Skip unlocks at Lv10, the first reroll at Lv20, the 4th banish at
+  Lv180. Everything between comes in a different order for each MAG, and
+  every MAG has 3 rerolls by Lv95.
+- Up to 4 of each per run (it was 3). RAcaseal's extra reroll and banish
+  still come on top.
+- The level your MAG has when a run starts counts. The results screen
+  names what it unlocked.
+- MAG menu: the run options took the place of the evolution list. X (C
+  on PC) opens the new Details page: every unlock level, the evolutions,
+  and time played, runs, enemies defeated, Photon Blasts cast and your
+  favourite character and appearance with that MAG. These records start
+  from your saved run history; the appearance counts from now on.
+- Materials keep their stat bonuses, prices and class item unlocks.
+  Meseta spent on them is not refunded.
+
+Foie
+- Foie throws a volley of fireballs, one more with every level: 8 at
+  Lv8. The whole volley goes for the closest enemy, and moves on to the
+  next one if it falls.
+- Foie Lv.30 throws a second volley right after the first, and picks a
+  new target for it.
+- In numbers: much stronger against a single enemy (about 3 times when
+  evolved), better at low levels, but the evolved Foie clears a dense
+  crowd about a sixth slower than before.
+- Psycho Wand throws its big fireballs the same way, in two volleys.
+
+Photon Blasts
+- Farlla: three rings of fire roll out around you, one after the other,
+  and reach further.
+- Golla: the shockwave now rolls across the screen, then 12 lightning
+  bolts strike the toughest enemies.
+- Pilla: the blast is followed by pillars of light that wind outward.
+- All three deal about a fifth to a third more damage to crowds, and
+  finally hurt bosses: they do x4 damage there and reach wide ones.
+- Photon Blast descriptions no longer run out of their box.
+
+Enemies
+- Red box runners (Al Rappy, Pouilly Slime, La Dimenian, Sinow Gold)
+  look for an open way out instead of running into walls.
+- The Mine's Sinow Gold no longer blinks through walls or over gaps.
+- Enemies sliding along a wall no longer speed up.
+- Savage Wolves: a third less HP and a little slower. Barbarous Wolves:
+  a quarter less HP and a little slower. Pouilly Slime: a little slower.
+
+Balance
+- Saber: +50% damage.
+- HUmar: HP 135 to 132, ATP 120 to 125.
+- FOmar: MST 125 to 128.
+- FOnewearl: HP 70 to 65.
+
+Saves
+- Saves from every earlier version still load. Once this version has
+  saved, 0.9.8.3 and older can't read that save.
+
+
+Version 0.9.8.3 (2026-12-23) - Fixes and clarity
+================================================
+
+Saves
+- A crash or power cut while saving can no longer cost you your save:
+  the game keeps the previous save as a backup and falls back to it by
+  itself. The title screen tells you when that happened.
+- A save that can't be read is kept (as save.bad) instead of being
+  replaced by an empty one.
+
+Weapons
+- Mechgun and H&S25 Justice now fire every round of a burst. Rounds used
+  to go missing when the next burst came early, so shorter cooldowns did
+  little for them; now they pay off in full. Without cooldown gear, the
+  evolved Mechgun is a third stronger on RAmar and a sixth on the other
+  Rangers, Justice a tenth on RAmar. Hunters and Forces: unchanged.
+
+Enemies
+- Round ground warnings show exactly what hits you: the ring has the
+  shape of the hit area. Stepping up or down gets you out sooner than
+  before.
+- Hildebears show where they will land.
+- Leaping Hildebears and Delsabers are no longer pushed off course by
+  other enemies, so late in a run their leaps hit where the ring is
+  instead of fizzling out.
+
+Clarity
+- Slimmer boss bar: name and health on one line.
+- Quick hits on the same enemy add up into one damage number, so late
+  crowds stay readable and far fewer numbers get lost.
+- The damage you take is always shown, even when effects are reduced in
+  a very busy scene.
+- The Ruins' ground is calmer and a little darker, so enemies stand out.
+- Recipe Book: shorter hints that no longer get squeezed.
+
+Other fixes
+- Unplugging the controller during a run opens the pause menu.
+- Damage graph: runs longer than 33:20 no longer pile up in the last bar.
+- Xbox: the Cave's dark edges no longer go missing late in a run.
+- The title screen shows the right demo key on PC, and Mylla & Youlla's
+  name fits its MAG card.
+
+
+Version 0.9.8.2 (2026-12-23) - Balance pass
+===========================================
+
+Stages
+- The Mine and Ruins no longer throw their nastiest enemies at you in
+  the second minute: Sinow Beats, Gillchics, Claws and Delsabers join
+  the regular waves from 4:00. The first Bulclaw shows up at 3:30, and
+  the 4:30 packs are smaller.
+- Gillchics fire and Delsabers leap a little less often. Mine and Ruins
+  enemies have less HP and hit softer.
+- The Cave is tougher: its enemies have 20% more HP, hit 13% harder,
+  and Nano Dragons arrive at 2:30.
+
+Difficulty
+- Enemies grow faster as a run goes on (Normal: about half again as
+  much HP at 15:00), so a strong build has to keep growing. This
+  includes Endless.
+- Hard, Very Hard and Ultimate start gentler. Bosses keep their HP.
+
+Fusions
+- Every fusion is now stronger than the evolved weapons it is made of.
+  The biggest gains: Meteor Smash, Psycho Wand, Frost Chaos Mine,
+  Baranz Launcher, Lavis Cannon and Blade Dance.
+
+Weapons and techniques
+- Weaker: Cannon Rouge and Ano Bazooka, and the evolved Partisan,
+  Slicer, Rafoie, Foie and Dagger.
+- Stronger: evolved Saber, Katana, Shot, Gifoie, Grants, Megid,
+  Rabarta, Barta, Gizonde and Damage Trap, plus Excalibur, Orotiagito,
+  Guilty Light, Agni and Mercurius Rod.
+- Rafoie, Grants, Gibarta and Bazooka fire more often for less damage a
+  hit. Freeze and Damage Traps are thrown more often.
+- Confuse Trap: confusion lasts 4.5 s (was 5), Confuse Trap+ 5.5 s
+  (was 8).
+
+Fixes
+- Knockback no longer depends on the frame rate: enemies used to fly
+  twice as far at 30 fps as at 60, and barely move at 300.
+
+
+Version 0.9.8.1 (2026-12-20) - Results screen controls
+=======================================================
+
+- Run summary: the highlight now starts on the tabs, so pressing A walks
+  through Damage, Run stats and Records and then back to the menu. Press
+  Down to step into the damage list (A opens / closes a weapon there) and
+  Up on its first row to go back to the tabs.
+- B (Esc on PC) now leaves the run summary for the main menu.
+
+
+Version 0.9.8 (2026-12-20) - Ultimate overhaul
+==============================================
+
+Ultimate
+- The boss portal opens at 18:00 (Ruins 20:00) instead of 15:00. Past
+  15:00 the waves keep building: spawns are 15% faster, then 30% faster
+  from halfway to the portal, with new set pieces in every stage
+  (Hildebears, Gigobooma rings and Barbarous Wolf walls in the Forest;
+  Grass Assassins and Guil Shark rings in the Cave; Garanz and Sinow
+  Beat walls in the Mine; Dark Belras, So Dimenian rings and Chaos
+  Bringers in the Ruins).
+- Elites (gold outline, tougher, always a red box) now show up from
+  12:00 in a regular Ultimate run, not just in Endless.
+- ENDLESS+ starts 3 minutes after the portal time (21:00, Ruins 23:00).
+- Every stage and boss room has its PSO Ultimate look: the Forest at
+  sunset, the damp Cave, the Mine's machine halls with purple neon, the
+  teal-and-violet Ruins, Sil Dragon's snowfield and Vol Opt's room lit
+  only by red light.
+- Enemies and bosses use their PSO Ultimate models and colours where
+  PSO has them.
+- Sil Dragon breathes ice instead of fire: the fan chills you, and frost
+  patches stay on the ground behind it for 2 seconds.
+- Dal Ra Lie leaps over the raft instead of diving (a shadow marks where
+  he lands). His mines drift toward you and burst into photon bullets.
+- Vol Opt ver.2: once a round in the screen phase a square glows around
+  you, then closes into an electric cage. In phase 2 his lasers come in
+  pairs.
+- Dark Falz: his blast rings are 25% wider, his orbs fly twice as long,
+  and form 2 leaves afterimages as it circles.
+- Dark Falz has a 5th phase. After form 2, the platform falls away and
+  his 3rd form descends over PSO's own glyph floor (the DARK FALZ rings,
+  magic circles and emblems) while the sky turns to a scrolling rainbow.
+  He points at you before every attack: Grants (a pillar of light on the
+  spot you stood), Megid (dark bolts), and every third attack an arm
+  slash down a marked lane, after which he rises out of reach for a
+  moment.
+  When he falls, the exit portal opens on the south side of the glyph
+  ring.
+
+All difficulties
+- Ground textures in the Cave, the Mine yard, the Cave raft's water and
+  the Ruins wall tops now lie flat at the camera's angle (they looked
+  pasted onto the screen before).
+
+Fixes
+- Dying or quitting inside the Dark Falz or Vol Opt room no longer
+  leaves that boss room on for your next run.
+- Dying while caught in Vol Opt's cage no longer carries the cage into
+  your next Mine run.
+- Xbox: if memory ran short while a sprite set loaded, its enemies could
+  stay invisible until a restart. The game now tries again a second
+  later.
+
+
+Version 0.9.7 (2026-12-19) - Playtest refinements
+=================================================
+
+Changes
+- Freezes wear off faster on the same enemy: each new freeze lasts 9%
+  shorter than the one before (was 5%), down to 10% of the full time
+  (was 30%).
+- Confusion now works the same way: each new confusion on the same enemy
+  lasts 9% shorter, down to 10% of the full time.
+- Enemies that always drop a red box (Al Rappy, Pouilly Slime, Sinow Gold,
+  La Dimenian, Hildeblue, Nar Lily) now have the same gold glow and
+  outline as endless elites.
+- Androids are no longer offered Shock Frame (it only helps lightning
+  techniques, which androids can't use).
+- Run summary: the damage graph now also shows an icon when you got a
+  unit, made one Heavenly or fused two.
+- The console MAGs (Mark III, Master System, Genesis, Sega Saturn,
+  Dreamcast) are smaller on your character. They keep their size in the
+  MAG menus.
+- Forest: one of the rocks is now a different PSO boulder (the old one
+  looked like a flat slab).
+- PC: the game now has its own icon (PSO's red rare-drop box).
+- When everything is maxed, a level-up (or a red box with nothing to do)
+  now gives 10 Meseta and no HP (was 30 Meseta and 10 HP).
+- PC: Options > System > GPU (on by default). Off draws everything on the
+  processor instead of the graphics card, for PCs where the GPU path
+  misbehaves. Takes effect the next time you start the game.
+
+Fixes
+- Ruins boss: the Darvants now spin like blades, as in PSO.
+- The Section ID circle in the player window sits centred between the
+  top of the window and the level counter.
+
+
+Version 0.9.6.1 (2026-12-19) - HUD fix, faster huge fights
+==========================================================
+
+Fixes
+- In a huge late-run crowd the HUD could vanish, and a red box or level-up
+  window could open invisibly. The game looked frozen, but it was paused
+  on a window you could not see. The HUD and menus now always get drawn;
+  if a frame has too much to draw, only some world effects drop out.
+- PC: much more room for drawing per frame, so that limit is rarely hit.
+
+Performance
+- Big fights are much cheaper to draw: EXP chips, which pile up by the
+  hundreds late in a run, cost a fraction of what they did. The picture
+  is exactly the same.
+- Monster shadows that are fully hidden under other monsters in a dense
+  crowd are no longer drawn. The crowd looks the same.
+- When a fight gets too busy, the game now trims some of your own effects
+  for a moment (sparkles, trails, extra glows, small damage numbers) and
+  brings them back when things calm down. Monsters, bosses, their attacks
+  and warnings, and the HUD are never trimmed.
+
+
+Version 0.9.6 (2026-12-19) - GPU rendering
+==========================================
+
+New
+- The game is now drawn by the graphics chip (on Xbox and PC) instead of
+  pixel by pixel on the processor. Busy fights, effects and bosses run
+  much more smoothly, especially on a real Xbox. The picture looks the
+  same as before. If the graphics chip can't be used, the game falls back
+  to the old way of drawing on its own.
+- Xbox: Screen size option (Options > System). Shrinks the picture evenly
+  from every side, keeping it centred, until its edges fit on your TV.
+  A white frame shows the edges while you adjust it.
+- A short "Now loading..." screen can show when a run starts, while the
+  stage's sprites are prepared.
+
+Fixes
+- Xbox in 480p: a striped bar no longer covers the right edge of the
+  screen.
+- Enemy pathfinding around walls is spread over several frames, removing
+  a periodic hitch in big fights.
+
+
+Version 0.9.5.1 (2026-12-19) - Xbox crash fix
+===========================================
+
+Fixes
+- Xbox: the game no longer crashes when a level-up card or the Equipment
+  Info screen shows a unit or gear description (crashed since 0.8.3).
+  The PC version was not affected.
+
+
+Version 0.9.5 (2026-12-18) - Endless overhaul and Monogrinders
+==============================================================
+
+New
+- Every stage has its own Endless mode:
+  - Forest: Gigobooma walls, Mothmant crossfire, Rappy rushes, Hildebear
+    stampedes and Monest nests. The Dragon rains fire on you.
+  - Cave: Guil Shark walls, Nano Dragon crossfire, Poison Lily gardens and
+    Pofuilly floods. The ceiling caves in.
+  - Mine: Canane walls, Canadine crossfire, Gillchic firing squads and Sinow
+    ambushes. Vol Opt's security lasers and missile volleys hunt you.
+  - Ruins: So Dimenian and Darvant walls, Dark Gunner firing squads and Chaos
+    Sorcerer covens. Dark Falz's shadow bursts under you, and rings of frost
+    close in with one gap to escape through.
+- Each stage's big threat returns every 5 minutes, one more each time
+  (Dragon / Pan Arms / Garanz / Chaos Bringer).
+- Elites in Endless: a gold-outlined enemy with 8x HP. It always drops a
+  red box and gives 5x EXP and Meseta.
+- Endless milestones: every 5 minutes survived gives a Meseta bonus, bigger
+  each time.
+- ENDLESS+ from 21:00: enemies get 15% more HP and 6% more damage every
+  minute, compounding. More enemies come faster, and events, hazards, elites
+  and threats come sooner.
+- Monogrinders: a monomate you pick up has a 12% chance to also give one
+  random weapon, armor, barrier or unit +1 level ("MONOGRINDER").
+- New spawn patterns in the regular stages too: walls that close in with one
+  gap ("Surrounded!"), enemies rising around you ("Ambush!") and two swarms
+  crossing ("Crossfire!"). Forest has a Rappy rush at 5:30, the Mine a
+  Gillchic firing squad at 11:30 and the Ruins a Dark Gunner firing squad
+  at 8:30.
+
+Fixes
+- The Ruins' Endless Chaos Bringers now grow by one each time, like the
+  other stages.
+
+
+Version 0.9.4.1 (2026-12-18) - Playtest refinements
+=====================================================
+
+Changed
+- Knockback: an enemy can only be knocked back once every 0.5 s (a stronger
+  hit still adds the difference).
+- Freezing the same enemy again lasts 5% shorter each time (at most 70%
+  shorter).
+- Confused enemies take +10% damage (was +30%). Frozen enemies no longer
+  take extra damage (Freeze Trap+ / Frost Chaos Mine).
+- Legs unit: +4% move speed per level (was +8%).
+- Estlla Photon Blast: a missile barrage. Each missile hunts its own target
+  and bursts in a small blast.
+- Heavenly unit cards show the new perk first, with the stat totals under it.
+
+Fixes
+- Item and unit texts that were squeezed on the cards now fit.
+- The level-up buttons no longer move up into the recipe window when there
+  are only 1-2 choices.
+
+
+Version 0.9.4 (2026-12-18) - Units, bosses and balance
+======================================================
+
+New
+- Every Heavenly unit has its own perk (Opener, kill bursts, forking shots,
+  Adrenaline, Second Wind, Lucky streak, Photon Blast vacuum, ice shards
+  and more). Fused units keep both perks.
+- FOnewm's Elemental Flow: each technique element you deal damage with
+  (fire, ice, lightning, light, dark) gives +2% technique area for 3 s,
+  each on its own timer (up to +10%). Pips under the status window show
+  which are up.
+- Bosses get angrier below half HP and attack even faster.
+
+Changed
+- Every boss attacks faster:
+  - Dragon: breathes fire more often with faster fireballs; below half HP
+    a wider fan and a dive after every breath.
+  - De Rol Le: attacks more often, faster bullets, shorter rests, and
+    never the same attack twice in a row.
+  - Vol Opt: pillars shock sooner, more falling debris, and his screens
+    fire homing missiles. Phase 2 fires bigger missile volleys more often
+    and overheats faster.
+  - Dark Falz: tougher in every phase. More Darvants and blasts on you in
+    phase 2; faster attacks in phase 3; in his last form his attacks hit
+    35% harder, and he stops now and then to change direction.
+- Frozen enemies are barely pushed by hits (3% of the knockback).
+- Freezes you cause last 40% less (Freeze Trap 2 s -> 1.2 s).
+- Techniques deal 15% less damage.
+- Resta: 30% slower, heals and shields 25% less. FOmarl's Resta bonus is
+  +20% (was +50%).
+- Grants always casts one pillar. Grants Lv.30 makes the pillar 30% bigger
+  instead of adding a second one. FOmar's Overload no longer doubles it.
+- Megid curses instead of killing outright: +10% of the enemy's max HP on
+  top of the hit, shown in violet with "CURSED".
+- Heavenly units, fusions and red boxes show the real numbers instead of
+  "one more level's worth". Level-ups show a unit's new total.
+- Fused units no longer weaken their second unit.
+- Gibarta Lv.30 and Ice Staff: Dagon: a frozen enemy's death passes half
+  its freeze to the closest enemy instead of shattering.
+- Section IDs offer the units that evolve their favourite items a bit
+  more often.
+- Technique damage bonuses (Mind) no longer raise Resta or Snow Queen
+  healing.
+- Clearer armor, armor evolution and combo descriptions.
+- Materials: the class items switch is centred and says clearly whether
+  those items are in your loot pool.
+
+Balance
+- Stronger: Dagger +50%, Slicer +40%, Handgun +35%, Mechgun +34%,
+  Bazooka +12%, Foie +9%.
+- Weaker: Saber -7%, Sword -15%, Partisan -15%, Gifoie -26%,
+  Ice Staff: Dagon -5%, Storm Wand: Indra -19%, Soul Banish -16%,
+  Frost Chaos Mine -20%.
+  (Techniques also lose 15% across the board, see Changed.)
+
+Fixed
+- Vol Opt's homing missiles flew out of the room before they could turn,
+  so they never reached you. They now come at you.
+
+Version 0.9.3.1 (2026-12-18) - Run summary + refinements
+=======================================================
+
+New
+- Damage breakdown on the results screen (and in Run History): every
+  weapon that evolved or was combined shows a TOTAL row. Press A on it to
+  open it and see what each stage dealt on its own: the evolved form, the
+  base item it came from, and both parts of a combo. Every entry starts
+  closed. Up/Down moves the highlight; on this tab Start continues.
+- The damage-per-second graph (Run stats) shows an icon at the moment
+  each item was picked up, evolved or combined. Icons that would overlap
+  stack upwards.
+- Class items can be switched on and off: once a material reaches Lv10
+  and opens another role's items (Hunter weapons, Ranger guns, Force
+  techs), press X on that material to let them show up in that
+  character's runs or keep them out. They are OFF by default (also for
+  characters that had them already). The material's info window shows
+  ON / OFF / LOCKED.
+
+Changed
+- Damaging Photon Blasts (Farlla, Estlla, Golla, Pilla) are stronger:
+  x1.5, plus 0.5% per MAG level and 2% per player level. The MAG's Photon
+  Blast menu shows the multiplier.
+- Monster shots have a dark core and a pulsing red/magenta rim, so they
+  no longer look like your own shots.
+
+Note
+- Your save is updated automatically. Runs from before 0.9.31 show the
+  old damage list in Run History (they have no breakdown).
+
+Version 0.9.3 (2026-12-18) - Playtest fixes
+==========================================
+
+New
+- The Ruins have their own breakable crate: PSO's glyph-panel container,
+  in cyan and orange, with glowing edges.
+
+Changed
+- Mine floors redone after PSO's Mine: plate floors at the right scale
+  (clean and occasionally cracked, blended), a hex-tiled main hall, dark
+  walkways, and PSO's orange trim along edges instead of the mixed
+  yellow/black caution stripes. The doorway and bridge grates are half
+  the size.
+- Gibarta looks like a cone of cold blowing from you (frost streaks,
+  mist and ice) instead of a sword swing. Damage is unchanged.
+- De Rol Le's (and Vol Opt's) falling debris looks like tumbling rocks
+  instead of balls.
+- The Canane is about the Canadine's size now (it was much bigger).
+- Canadines and Cananes fly horizontally, claws first, while they chase
+  you, and stand upright while searching or circling their Canane.
+- Garanz (Mine) and Dark Belra (Ruins) can drop a red box now (35%, plus
+  Luck), like the Hildebears and Grass Assassins they stand in for. The
+  Mine's Endless Garanz waves drop them too.
+
+Fixed
+- The button hints under the level-up cards ran off the left edge of the
+  screen; they are centred now.
+- Mine: dark dots at plate and walkway corners are gone.
+- Fused units could be fused again: a unit already inside a fused unit
+  (say Power inside V101) still counted as a Heavenly ingredient, so the
+  red box offered more fusions without using it up, and you could end up
+  with more than 4 units. A unit inside a fused unit is never an
+  ingredient now (the Recipe Book still shows it as owned).
+- Mine: the exit portal to Endless opened inside Vol Opt's body and could
+  not be reached. His body is no longer solid once he is beaten and fades
+  away within about a second.
+- Knockback could push enemies through rock, scenery and arena walls
+  (frozen enemies especially). Knockback now stops at walls and slides
+  along them.
+- Loot from enemies that died in rock, over the ledge or outside an arena
+  landed out of reach. Drops always land somewhere you can walk to.
+- Long runs could stop dropping EXP, Meseta and red boxes (the rare chime
+  played but no box appeared). Two causes:
+  - Fast pickups pulled from far away (Telepipes, a beaten boss) could fly
+    past you and keep bouncing around you forever, never picked up.
+  - Meseta never merged, so it filled the floor; once full, new drops
+    were thrown away.
+  Pickups can't fly past you any more, and Meseta merges into nearby piles
+  like EXP chips. Nothing that drops is ever lost: when the floor is full,
+  the oldest thing lying there is collected for you (EXP, Meseta, healing
+  items, Scape Dolls, MAG cells) to make room, and the new drop shows where
+  it fell. Red boxes and Telepipes are never auto-collected; they wait for
+  you. The rare chime only plays once the box is really on the floor.
+
+
+Version 0.9.2.2 (2026-12-16) - Knockback retune
+==============================================
+
+Changed
+- Knockback is lighter across the board: every hit pushes enemies about
+  a third less, and Flame Barrier's fire ring pushes a little less.
+- Some attacks push even less than that:
+  - Gifoie, Rabarta, Baranz Launcher, Ice Staff: Dagon and Snow Queen:
+    much less.
+  - Gibarta, Grants, Psycho Wand / Fire Scepter: Agni, Storm Wand: Indra,
+    Magical Piece and Meteor Smash: less.
+  - Rafoie, Zonde, Gizonde and Frost Chaos Mine: a little less.
+- Psy Armor still doubles knockback at Lv8 (on top of the above).
+
+Version 0.9.2.1 (2026-12-15) - Balance tweaks
+============================================
+
+Changed
+- Androids (HUcast, HUcaseal, RAcast, RAcaseal) find Monomates twice as
+  often, from kills and crates alike. Monomate drops can now be tuned per
+  class.
+- Garanz and Vol Opt missiles fly faster (160, was 140) but turn far
+  less sharply, so they come at you almost in a straight line: step aside
+  instead of running circles around them.
+- Sinow Beat blinks next to you about half as often (every 6.2 s, was
+  3.2 s).
+- Psy Armor's knockback bonus now also strengthens Flame Barrier's (and
+  Red Ring's and Luminous Field's) fire ring push.
+
+
+Version 0.9.2 (2026-12-15) - De Rol Le and knockback
+====================================================
+
+Changed
+- Baranz Launcher pushes enemies back half as far as before.
+- Psy Armor now adds knockback to all your attacks: +12.5% per level,
+  double knockback at Lv8 (no longer Photon Blast charge; Mag Booster
+  still speeds that up). A maxed Psy Armor gives the Baranz Launcher its
+  old push back. Spirit Garment keeps the same knockback, and Guard Wave
+  pushes harder instead of charging Photon Blasts faster.
+- Psy Armor can now show up at level-up without a Lv10 MAG.
+- At 15:00 the clock keeps running while enemies are still around. New
+  enemies stop coming once the boss portal opens, and the clock only
+  stops if you clear them all before stepping in. It starts again when
+  the boss arrives.
+
+Fixes
+- De Rol Le could stop attacking for the rest of the fight after his
+  first round, waiting beside the raft forever. He now rests a few
+  seconds, dives and comes back on the other side as intended.
+- On De Rol Le's raft ride the sewer water, pipe walls and foam scrolled
+  the wrong way, as if the raft were going backwards. They now rush past
+  the raft as it heads up the pipe.
+- De Rol Le no longer swims partly into the pipe walls, and the foam
+  around him now sits on his body instead of out in front of his head.
+
+Version 0.9.1 (2026-12-15) - Sharper backgrounds
+=================================================
+
+Changed
+- Sharper backgrounds: every stage's floor, walls and cliffs now show the
+  same fine pixel detail as the characters. Before, some were stretched
+  and looked blocky or blurry:
+  - Cave: floor, moss and rock (it was the blockiest). Its textures no
+    longer show mirrored repeats, and a faint straight line across the
+    dark floor is gone.
+  - De Rol Le's raft ride: the water, its foam and the pipe walls. The
+    water ripples are smooth and no longer repeat in a visible grid.
+  - Mine: the floor grating, the machinery below the floor edges and the
+    neon panels. The roofs of the walls now use their own grey panels, so
+    they no longer look like the floor.
+  - Ruins: the flesh corruption and its veins.
+  - Forest: the cliff faces of the raised ledge.
+  - Dark Falz: the dirt and meadow of the flower field.
+
+Version 0.9.0 (2026-12-15) - The Ruins
+======================================
+
+New
+- A fourth stage: the Ruins. It opens once any character clears the Mine.
+  A dark maze of carved stone, half overgrown with flesh, round the crystal
+  monument's plaza. The hardest stage yet.
+- Two rooms of the Ruins stand out: in one the floor has broken away over
+  cold blue machinery, lit cyan; the other has been taken over by flesh,
+  lit purple, and the corruption creeps far down the hall beside it.
+- Ruins enemies: Dimenian, So Dimenian, Claw, Bulclaw, Delsaber, Dark
+  Gunner, Dark Belra, Chaos Sorcerer and Chaos Bringer. La Dimenian is the
+  Ruins' rare: catch it for a red box.
+- How they fight:
+  - Delsaber circles you, then leaps onto the spot marked by a red ring.
+  - Bulclaw lumbers after you, closed up, and keeps sending Claws (up to 8
+    round it). Below half HP it opens up, moves faster and sends Claws
+    more often.
+  - Dark Belra fires both fists at you, or smashes the floor up close
+    (gold ring).
+  - Chaos Sorcerer keeps his distance and casts Foie (3 fireballs), Barta
+    (an ice ball that slows you for a moment) or Zonde (a fast bolt), and
+    teleports away when you get close. His staff glows like a photon blade.
+  - Dark Gunner aims, then fires a 3-shot burst down its line.
+  - Chaos Bringer rears up, shows the lane it will charge down, then
+    gallops straight through it.
+- The boss is Dark Falz, in four phases (death in any phase ends the run):
+  1. A quiet flower field with a grave and an obelisk. Walk up to the
+     obelisk to begin.
+  2. Night falls and the floor turns into moving faces. Darvants come from
+     every side; the bar fills with the damage you deal them.
+  3. They are pulled into a dark swirl, and Dark Falz rises out of it. He
+     marks blasts with red rings, sends freezing lanes across the floor
+     (they slow you), fires volleys of fire and ice orbs, and calls more
+     Darvants.
+  4. Beaten, he breaks apart in a white flash; the arena becomes a floating
+     platform and his second form circles just outside the rim, attacking
+     faster. He has his own HP bar.
+  Nothing drops after phase 2. Beat the second form to clear the Ruins;
+  as after every boss, the exit portal then opens in the middle of the
+  arena: step in to go back out and keep going (Endless).
+- Records: deaths to the new enemies are counted. Saves update themselves.
+
+Version 0.8.3 (2026-12-14) - Level-up and pause menu
+=====================================================
+
+Changed
+- Level up: the three offers are centred on the screen, on the left. A new
+  Evolutions & Combos window on the right shows what the highlighted offer
+  can become (3 at a time). With more than 3, press Right to move into the
+  window, Up/Down to scroll (or use the mouse wheel), Left to go back;
+  the window then shows how many there are (Total) and a scrollbar.
+- Level up: your item slots (bottom right) stay fully visible, and the
+  slot the highlighted offer would fill or upgrade is framed.
+- Pause menu: the Equipment window is wider and shows every item you hold
+  with its icon and level. Move down into it to highlight an item; the new
+  Info window beside it says what that item does at its current level
+  and form (damage, attack speed, armor, unit bonuses).
+- Pause menu: the title, buttons and stat panels moved up a little to make
+  room for the Equipment window.
+- Options > System (PC): new FPS limit setting: 60 (default), 90, 120, 200
+  or 300.
+
+Version 0.8.2 (2026-12-14) - Explosions and options
+====================================================
+
+Changed
+- Bazooka, Cannon Rouge (and its split shells), Baranz and Meteor Smash
+  now explode as the same see-through orange sphere as Rafoie.
+- Every explosion sphere looks the same: a light orange ball with a
+  darker rim, partly sunk into the ground.
+- Overlapping explosions no longer stack and darken: a pile of blasts is
+  never darker than one ball, so the screen stays easy to read.
+- Explosion spheres now sort with you and the monsters: anything nearer
+  the camera than a blast is drawn in front of it.
+- Options > Game: Screen shake is now a slider (0% to 100%, default
+  50%) instead of on/off.
+- Options: Cave vignette moved from the Game tab to the System tab.
+- Options: the % sliders are shorter so they no longer overlap the
+  number next to them.
+
+Fixed
+- The screen kept shaking while a rare-item or level-up menu was open
+  if it opened during a shake.
+Version 0.8.1 (2026-12-14) - Effects pass
+==========================================
+
+New
+- Options > Game: Effects opacity (100% down to 0%, Left/Right or
+  click the gauge). Makes your attacks and Photon Blasts see-through.
+  Monster attacks always stay fully visible.
+
+Changed
+- Every attack effect was redone in PSO colours with a crisp pixel look
+  that matches the characters (stepped, dithered light, no blur).
+- Foie and Gifoie leave glowing ember trails with long fading tails.
+- Rafoie is now a see-through orange sphere that grows from its middle,
+  sits partly sunk into the ground, then fades quickly.
+- Slicer is now a spinning photon boomerang.
+- Freeze Trap: a frost snowflake spreads over the ground and ice
+  crystals shoot up around it. Confuse Trap: a yellow and pink spiral
+  whirls on the ground with dizzy stars circling above.
+- Melee swings: the edge line now ends where the sweep ends, and the
+  orbs at the blade tips are gone.
+- No attack makes smoke any more (traps, fire bursts, Bazooka, Megid,
+  missiles).
+- Hit sparks take the colour of the damage type; critical hits twinkle.
+- Monster attacks: fireballs have tails and burst into sparks when they
+  hit you. The Gillchic laser and its aim line, Garanz missiles (flame
+  jet and embers instead of smoke), De Rol Le's beam and its warning,
+  Vol Opt's lasers, shocks and falling debris, and the Dragon's dive
+  lane were all redrawn.
+
+
+Version 0.8.0.1 (2026-12-14)
+===========================
+
+Fixes
+- PC: the MAG menu (Photon Blast, Change appearance, ...) now highlights
+  the option under the mouse, like the other menus. Clicking already
+  worked.
+- Class Details: the N / H / VH / U letters under Stage Clears now sit
+  in the middle of their boxes.
+
+
+Version 0.8.0 (2026-12-14) - The Mine
+=====================================
+
+New
+- New stage: the Mine. Clear the Cave once with any character, on any
+  difficulty, to open it. The results screen tells you when it opens.
+- The Mine is one big machine building in the middle of a yard ringed by
+  pits. Short bridges cross the pits; doors on three sides lead in and out
+  of the building. Walls and pit edges can't be walked through.
+- Mine enemies:
+  - Dubchic: walks straight at you.
+  - Gillchic: keeps a little distance, aims a red line at you, then fires
+    a fast laser down it. The line stops following you just before the
+    shot, so step aside.
+  - Dubswitch: stands still with four Dubchics around it. Any Dubchic
+    that falls near it is restarted a few seconds later (a spark at the
+    wreck brightens first). Break the switch to shut them all down.
+    Restarted Dubchics drop nothing and don't count as kills.
+  - Garanz: stops, flashes with a "!", then fires four homing missiles.
+    They're a little faster than you but turn slowly, so turn sharply.
+  - Sinow Beat: see-through while far away. It blinks in beside or behind
+    you, crouches with a "!", then lunges.
+  - Canane: leads a ring of Canadines. When it falls they scatter.
+- Rare Mine enemy: the Sinow Gold. It blinks away when you get close;
+  catch it right after a blink. It drops a red box.
+- The Mine is as tough as the Cave for now: its enemies have 25% more
+  HP and hit 15% harder than the Forest's.
+- New boss: Vol Opt, in a hexagonal chamber.
+  - Phase 1 swaps between two rounds. In the pillar round six pillars rise
+    and one at a time turns red; break it before it shocks you. In the
+    screen round his face lights up one screen on the back walls; hit that
+    screen while the ceiling drops debris where you stand. The face moves
+    from screen to screen. Broken screens stay broken.
+  - Phase 2: with all three screens broken, the lights go out and Vol Opt
+    comes down from the ceiling. He sweeps the floor with lasers and fires
+    homing missiles, and every 10 seconds he gets worse.
+- Endless mode in the Mine sends a Garanz trio where the Forest sends the
+  Dragon back.
+- Music: PSO's Mine track, and both Vol Opt themes.
+
+Changes
+- Bosses have much more HP: a well-built character should need about a
+  minute for each boss fight (Vol Opt: about a minute for phase 1 and 40
+  seconds for phase 2). Dragon 24,000 -> 190,000 and De Rol Le 22,000 ->
+  272,000 (before difficulty). Rangers kill bosses fastest, Forces
+  slowest.
+- The Dragon that returns in Forest endless mode uses the new HP too.
+
+Fixes
+- The boss portal could open inside a wall. It now always opens on open
+  floor, on every stage.
+
+
+Version 0.7.9.2 (2026-12-13)
+===========================
+
+Changes
+- Resta: the shield from overhealing now grows with Resta's level.
+  At Lv1 about a third of the overheal becomes shield, capped at 20%
+  of your max HP; at Lv8 about three quarters, capped at 45%. Resta
+  Lv.30 and Snow Queen turn all of it into shield, capped at 60%.
+  (It used to be all of it at every level, capped at 40%.)
+- Menus: the selection highlight now runs the full width of the row
+  and fades out softly at its end.
+
+Fixes
+- Ripper: the claws no longer draw over the character's body when
+  held (most visible on HUcaseal).
+- Forest and Cave: bushes and ferns no longer spill over the stone lip
+  of the walls (most visible on the left and right sides).
+- Pause menu: "Dmg taken" and "Cooldown" no longer run into their
+  numbers.
+
+
+Version 0.7.9.1 (2026-12-13)
+===========================
+
+Changes
+- RAmarl (Field Medic): Monomates no longer heal her extra. They heal
+  30 HP, the same as every other class (was 45).
+- RAmarl (Field Medic): the gun damage boost after casting Resta now
+  lasts 3 seconds (was 4).
+
+
+Version 0.7.9 (2026-12-13)
+==========================
+
+Changes
+- Records Overview: the stage grid now shows your longest run per stage
+  and difficulty (it showed the fastest boss kill), and it lists every
+  stage, including the ones still to come. Runs from your Run History
+  are counted when you first start this version.
+- The console MAGs (Mark III, Master System, Genesis, Sega Saturn,
+  Dreamcast) now face you in the MAG menus instead of showing their back.
+
+Fixes
+- MAG menu: long names like "Mylla & Youlla" and "Master System" no
+  longer run over the edge of their card.
+- Launcher, Phonon Maser, Guilty Light and Final Impact: the beam no
+  longer has a flat straight edge at the muzzle when fired at an angle.
+- Removed the "counts started with version 0.7.8" note from Records.
+
+Note: your save is updated to a new format the first time you start
+0.7.9. Older versions can't read it and would start you over from
+scratch, so don't go back to 0.7.8 or earlier.
+
+
+Version 0.7.8 (2026-12-13)
+==========================
+
+Changes
+- New Records menu with four tabs (LT/RT, or Q/E on PC):
+  - Overview: runs, clears, deaths, play time, kills, damage, best DPS,
+    highest hit, Meseta, red boxes, distance walked and more, your fastest
+    boss kills per stage and difficulty, and the enemies that killed you
+    the most.
+  - Characters: every character side by side. Left/Right picks the column
+    to sort by; A opens that character's Overview.
+  - Arsenal: every item with its lifetime damage, kills, runs held, times
+    evolved and best run. Filter by type and change the sort.
+  - Run History: your last 40 runs. Open one to see its full summary again.
+  Left/Right shows one character or all of them.
+- The end-of-run screen now has three tabs:
+  - Damage: every weapon, technique and your Photon Blast, with damage,
+    share of the total, DPS, kills and when you picked it up.
+  - Run stats: crits, damage taken, HP healed, kill rate, distance and a
+    damage-per-second graph of the whole run.
+  - Records: this run against your personal bests, with NEW BEST marks.
+- The end-of-run screen now says what killed you.
+- Most of the new stats start counting from this version. Your old saves
+  carry over.
+
+Fixes
+- Text in the new menus' tabs, filter boxes and lists is centred and no
+  longer overlaps.
+
+
+Version 0.7.7 (2026-12-13)
+==========================
+
+Changes
+- Recipe Book (PC): the mouse wheel scrolls the Evolutions or Combos list
+  under the pointer. The "Recipes" panel on level-up scrolls the same way.
+- Unit evolutions: the box for the rare item they need now reads in plain
+  words, "Any Gun", "Any Melee", "Any Barrier", "Any Rare" and so on,
+  instead of tiny "GUN" / "BARR" tags. Bigger and easier to read.
+- Gear sets (Guard Wave, DF Field, ...) now say what they do: both evolved
+  effects, kept in full, and the barrier slot is freed.
+
+
+Version 0.7.6 (2026-12-13)
+==========================
+
+Balance (much harder)
+- Weapons, techniques, traps and combos deal about half the damage they
+  did. The strongest ones were cut much more: Katana, Megid, Sword, Damage
+  Trap and most combos (Baranz Launcher, Psycho Wand, Meteor Smash, Sange &
+  Yasha, Vjaya). Weak ones were brought up to average instead: Gibarta,
+  Partisan, Snow Queen, Grants, Barta, Rafoie, Zonde.
+- Weapons that hit instantly or hit a big area are now weaker than ones
+  that have to travel to their target.
+- Photon Blasts hit 50% harder (Farlla, Estlla, Golla, Pilla).
+- Class bonuses changed: Hunters get +15% melee weapon area, Rangers' guns
+  fire 15% faster, Forces keep +15% technique damage.
+- Materials are stronger: Power and Mind +5% per use (was 3%), HP +8 (was
+  5), Defense -2.5% damage taken (was 1.5%), Evade +2.5% (was 2%), TP +4%
+  area (was 3%). Luck is unchanged.
+- Without materials or MAG levels you will most likely die now. Spend your
+  meseta!
+
+
+Version 0.7.5 (2026-12-12)
+==========================
+
+Changes
+- The Forest is rebuilt: a big sandstone ledge with grass on top runs
+  across the map, with dirt paths winding around it, groves of trees and
+  rocks, and tech spots with tanks and containers. The ground is drawn to
+  match the game's tilted camera.
+- The ledge is a real wall: you and the monsters walk around it, and
+  monsters find their way around it instead of getting stuck.
+- The monument now sits in a quiet grove of trees, away from the paths.
+- The Dragon's arena is redone: a wider oval pit with darker, rockier
+  walls closer to the original PSO arena, and fallen stones on the floor.
+
+Fixes
+- Monsters that appeared inside a thick wall could walk straight through
+  it.
+
+
+Version 0.7.4 (2026-12-12)
+==========================
+
+Changes
+- Combos keep BOTH parts' evolution perks now (a little weaker than on the
+  parts). The recipe book shows them as 'Both perks: ...'. Combos deal
+  about 55-70% of what their two parts did together, but free a slot.
+- Damage rebalance, measured against a big crowd for every class and
+  Section ID:
+  - Each class's own locked weapons now deal the most damage for that
+    class: Sword, Katana and Twin Swords for Hunters; Rifle, Bazooka and
+    Launcher for Rangers; Rafoie, Rabarta, Grants and Megid for Forces.
+  - Weak items are much stronger: Gizonde (+1 chain jump every level and
+    a small blast at each hit), Handgun, Mechgun, Shot, Katana (a much
+    wider wave), Megid, Rabarta, Rifle, Launcher, Freeze Trap and
+    Confuse Trap.
+  - The strongest items are toned down: Excalibur's light ring, Fire
+    Scepter: Agni, Dagger, Saber, Gifoie and Damage Trap.
+  - Overall damage is trimmed so your best builds are about as strong as
+    before; the gap between the best and worst items is about half.
+  - Items gain +28% damage per level (was +22%) but start a bit lower.
+- Holy pillars (Grants line) kill instantly less often (10% -> 3%).
+
+
+Version 0.7.3 (2026-12-12)
+==========================
+
+New
+- Excalibur: the Saber's second evolution. Every 3rd slash sends a ring of
+  light out through everything around you. Lavis Cannon now needs
+  Excalibur + Frozen Shooter.
+- Excalibur, Mercurius Rod and Magical Piece use their PSO models and
+  pictures, and can be shown in hand from the equip window.
+
+Changes
+- Renamed to match PSO:
+    Gifoie Lv.???                 -> Fire Scepter: Agni
+    Fire Scepter:Agni (combo)     -> Psycho Wand (Foie + Rafoie)
+    Psycho Wand (combo)           -> Magical Piece (Gifoie + Gizonde)
+    Grants Lv.???                 -> Mercurius Rod
+- The scepter names now have a space after the colon (Ice Staff: Dagon,
+  Storm Wand: Indra).
+- Weapon colours: Agni, Dagon and Indra show their own photon colours
+  instead of white, Psycho Wand's photon is blue, Magical Piece's is pink,
+  and Excalibur's gold matches Tellusis (they are a pair in PSO).
+- New spinning models for the equip and celebration screens.
+
+
+Version 0.7.2 (2026-12-12)
+==========================
+
+Changes
+- Combos now need each part at its highest evolution. If a part has a
+  second evolution, you need that one:
+    Sange & Yasha      Orotiagito + Asuka
+    Baranz Launcher    Spread Needle + Cannon Rouge
+    Meteor Smash       Damage Trap+ + Cannon Rouge
+    Psycho Wand        Gifoie Lv.??? + Gizonde Lv.30
+    Soul Banish        Grants Lv.??? + Megid Lv.30
+    Final Impact       Frozen Shooter + Guilty Light
+- Every combo now keeps one perk from its parts, a little weaker than the
+  original:
+    Lavis Cannon       the cannon shot can freeze (15%)
+    Blade Dance        +1 stab
+    Vjaya              each cleave also fires one Flowen's crescent
+    H&S25 Justice      +1 round per burst
+    Baranz Launcher    every 3rd shell splits into 3
+    Fire Scepter:Agni  a 3rd Rafoie burst (60% damage)
+    Ice Staff:Dagon    frozen foes shatter harder (60%, was 50%)
+    Storm Wand:Indra   strikes chain to +1 more foe
+    Soul Banish        pillars leave holy ground (half damage)
+    Frost Chaos Mine   +15% blast size
+    Sange & Yasha      the wave leaves Orotiagito's lightning trail (half damage)
+    Final Impact       the forward beam lingers and burns
+    Psycho Wand        +1 spiral arm
+    Snow Queen         60% freeze, heals 20% more
+    Meteor Smash       the shell splits into 3
+  Gear sets already kept both parts whole, so they are unchanged.
+- Recipe Book: these combos show the second evolution as the part, the
+  full path lists both evolution steps, and each combo's note says what it
+  keeps. Level up only lists them once you have made that second evolution.
+
+
+Version 0.7.1 (2026-12-12)
+==========================
+
+Changes
+- New player window (top left), styled after PSO's: your Section ID in a
+  round socket with your level under it, HP and Photon Blast bars with their
+  numbers above them (they no longer overlap the bars or buttons).
+- When you take damage, the HP you lost shows red for a moment before the
+  bar shrinks; healing shows the gained HP in teal first. Both finish within
+  your invulnerability time after a hit.
+- A full Photon Blast bar now scrolls a rainbow.
+- A Resta shield shows as a thin blue line under the HP bar, with its amount
+  next to your HP.
+- The HP number turns yellow when your HP is low.
+- The boss health bar is now centred under the timer.
+- Level up: evolutions are only listed once you have found at least one of
+  their parts (picked up in this run or an earlier one); combos and fusions
+  only once you have found every part; second evolutions only once you have
+  made the first evolution.
+- Class select: the info page is less cramped. X now shows a Details page:
+  clears on every stage, appearance unlocks, and records for that character
+  (runs, play time, longest run, most kills, Meseta and damage in one run,
+  and the best item over all runs). Appearances moved to Y.
+  On PC: C = Details, F = Appearances.
+- Options are split into two tabs, Game and System. Press Up from the top
+  row and then Left/Right, or LT/RT (Q/E on PC) from anywhere.
+- New System option: Clear save data (main menu only). It asks twice, then
+  you hold the confirm button for 8 seconds. Your settings are kept.
+- Save format updated for the new records. Older saves convert
+  automatically (records start empty).
+
+Fixes
+- Options rows: labels and switches are lined up with each other again.
+
+
+Version 0.7.0 (2026-12-11) - The Cave
+=====================================
+
+New
+- New stage: the Cave. Clear the Forest once with any character, on any
+  difficulty, to open it. Difficulties unlock separately for each stage.
+- Stage select: after the Section ID screen you now pick Forest or Cave
+  (two more stages are still to come). Until the Cave is open the game goes
+  straight to difficulty select, as before.
+- The Cave has rock walls you can't walk through. Ground enemies find their
+  way around them; Nano Dragons fly over.
+- Cave enemies: Evil, Pal and Guil Sharks (rush you in a quick dash),
+  Poison Lily (rooted, spits poison), Grass Assassin (throws two blades),
+  Nano Dragon (circles and spits fireballs), Pofuilly Slime (splits once
+  when killed) and Pan Arms (splits into Migium and Hidoom at half HP).
+- Rare Cave enemies: the gold Nar Lily and the Pouilly Slime each drop a
+  red box.
+- The Cave is tougher than the Forest: its enemies have 25% more HP and
+  hit 15% harder.
+- New boss: De Rol Le. You fight him on a raft drifting down the water
+  channel. He fires beam lanes, photon bullets, mines and falling debris
+  from off the raft's edge, then swims close for a few seconds where you
+  can hit him, dives, and comes up on the other side. Below half HP his
+  attacks come faster, with two beams at once.
+- Endless mode in the Cave sends a Pan Arms trio where the Forest sends the
+  Dragon back.
+- Music: PSO's Cave track, and the De Rol Le theme for the boss fight.
+- The Cave is darker at the screen's edges. Options has a new "Cave
+  vignette" setting to turn that off.
+- Class select, Records and the hub count Cave clears too.
+
+Changes
+- Save format updated to hold the Cave clears. Older saves convert
+  automatically.
+
+
+Version 0.6.4 (2026-12-11)
+==========================
+
+Changes
+- Xbox: sound now plays the way retail games do (through the console's sound
+  chip and its encoder DSP to the AC97). It should now work on a real Xbox,
+  and xemu's Volume slider still controls it, with "Use DSP" on or off.
+- Xbox: 720p is only used when it is enabled in the Xbox dashboard's video
+  settings (with an HD AV pack); otherwise the game runs in 480p.
+- Materials screen: the class bonus line (Melee weapons / Guns / Techniques)
+  is gone from the character panel; it had nothing to do with materials.
+
+Fixes
+- Xbox/xemu: the menu background (stars, nebulae, galaxies) shows again. The
+  game was running out of the Xbox's 64 MB; it now frees about 7.6 MB
+  (an unused old floor texture and a spare 720p video buffer).
+
+
+Version 0.6.3 (2026-12-11)
+==========================
+
+Changes
+- Katana: the wave flies out much faster, reaches 40% further and is narrower.
+  The swing itself is still slow (between the Saber and the Sword).
+- "Double Saber" is now "Twin Swords", with the Musashi picture. Its evolution
+  is now Asuka (new icon, new held weapon and equip window model).
+- Section ID screen redesigned: the bonus sits under the ID's name, and the
+  leans are listed one per row, each with its item icon.
+- Section ID screen: leans your class can't use yet are greyed out, showing
+  which Material level unlocks them.
+- Every Section ID now leans toward at most 3 items: Bluefull drops Zonde,
+  Whitill drops Foie.
+- MAGs in the MAG menus now turn the other way round.
+
+Fixes
+- The "Yellowboze" name no longer runs into the window's divider.
+- Section ID names with low letters (Skyly, Yellowboze) no longer touch the
+  bonus text under them.
+- Item icons are back on the Section ID leans.
+- The Forest monument no longer has a black band around its middle: its red
+  glyph and orange strips now glow like in PSO.
+- Held melee weapons, wands and canes (Agito, Ripper, Slicer, DB's Saber and
+  more) no longer disappear behind your character at the angled facings.

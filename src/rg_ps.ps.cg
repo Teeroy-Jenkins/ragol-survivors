@@ -1,0 +1,10 @@
+// Xbox GPU drawing: the stamp page (or CPU layer / render target) texel times the vertex colour
+struct vOut {
+	float4 col  : COLOR;
+	float4 tex0 : TEXCOORD0;
+};
+
+float4 main(vOut I, uniform sampler2D page) : COLOR
+{
+	return tex2D(page, I.tex0.xy) * I.col;
+}

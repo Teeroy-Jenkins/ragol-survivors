@@ -1,0 +1,21 @@
+// Xbox GPU drawing (xgpu.c / rgpu.c): vertices come in render-target pixels, passed straight through
+struct vIn {
+	float4 col : DIFFUSE;
+	float4 tex : TEXCOORD0;
+	float4 pos : POSITION;
+};
+
+struct vOut {
+	float4 pos  : POSITION;
+	float4 col  : COLOR;
+	float4 tex0 : TEXCOORD0;
+};
+
+vOut main(vIn I)
+{
+	vOut result;
+	result.pos  = float4(I.pos.xy, 0.0, 1.0);
+	result.col  = I.col;
+	result.tex0 = I.tex;
+	return result;
+}

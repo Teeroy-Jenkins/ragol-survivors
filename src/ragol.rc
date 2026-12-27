@@ -1,0 +1,2 @@
+// PC exe icon (0.9.7): src/ragol.ico from tools/exeicon.js (PSO red drop box). SDL2 also uses it for the window / taskbar.
+1 ICON "ragol.ico"

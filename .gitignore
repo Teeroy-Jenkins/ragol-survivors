@@ -1,0 +1,26 @@
+# Made from PSO's data: only in the releases (README.md, "Building")
+/assets/
+/bake_cache/
+/src/chime_ephinea.h
+/src/font_pixel.h
+/src/ragol.ico
+
+# Built or written by the scripts and tests
+/bin/
+/dist/
+/shots/
+/ult_logs/
+/savebackup/
+/src/version.h
+*.exe
+*.dll
+*.iso
+*.obj
+*.o
+*.d
+*.lib
+*.manifest
+*.log
+*.csv
+*.dat
+*.bmp
