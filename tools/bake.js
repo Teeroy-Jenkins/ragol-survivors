@@ -37,6 +37,17 @@ const cached = (root, j) => fs.existsSync(path.join(jobDir(root, j), jobFile(j))
 const TIMES = path.join(CACHE, 'times.json'), times = fs.existsSync(TIMES) ? JSON.parse(fs.readFileSync(TIMES, 'utf8')) : {};
 const guess = j => times[j] ?? (j.startsWith('eq_') ? 300 : j.startsWith('pl_') ? 25 : j === 'en_dragon' ? 20 : j === 'mag' ? 60 : 5);
 
+// A finished job gets its real name: written to the drive first (a power cut must not leave an empty file behind a finished name),
+// and tried again for a minute, because a virus scanner can have a new file open.
+async function finish(tmp, dir) {
+  for (let i = 0; ; i++) {
+    try {
+      for (const n of fs.readdirSync(tmp)) { const h = fs.openSync(path.join(tmp, n), 'r+'); try { fs.fsyncSync(h); } finally { fs.closeSync(h); } }
+      fs.rmSync(dir, { recursive: true, force: true }); fs.renameSync(tmp, dir); return;
+    } catch (e) { if (i >= 120 || !['EPERM', 'EBUSY', 'EACCES', 'ENOTEMPTY'].includes(e.code)) throw e; await new Promise(r => setTimeout(r, 500)); }
+  }
+}
+
 function runJob(j, root) {
   const dir = jobDir(root, j), tmp = dir + '.tmp';
   fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
@@ -51,8 +62,7 @@ function runJob(j, root) {
       fs.closeSync(log);
       const secs = (Date.now() - t0) / 1000;
       if (code !== 0 || !fs.existsSync(path.join(tmp, jobFile(j)))) return rej(new Error(`job ${j} failed (exit ${code}), log: ${path.join(tmp, 'log.txt')}`));
-      fs.rmSync(dir, { recursive: true, force: true }); fs.renameSync(tmp, dir);
-      times[j] = Math.round(secs); res(secs);
+      finish(tmp, dir).then(() => { times[j] = Math.round(secs); res(secs); }, rej);
     });
   });
 }
