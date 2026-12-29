@@ -36,7 +36,7 @@ const ItemDef g_items[NUM_ITEMS] = {
     { "Rafoie",      "Big explosions on random enemies",    "Rafoie Lv.30",        K_TECH, 52, 1.95f, 70,  0,   0.40f, 1, 99, U_MIND,  RGB(255, 60, 20), "+1 explosion" },
     { "Barta",       "Ice line at the nearest, can freeze", "Barta Lv.30",         K_TECH, 56, 1.50f, 240, 0,   0.30f, 1, 99, U_TP,    RGB(150, 220, 255), "Freeze chance 50%" },
     { "Rabarta",     "Ice nova around you, can freeze",     "Rabarta Lv.30",       K_TECH, 48, 3.20f, 130, 260, 0.60f, 1, 99, U_MIND,  RGB(170, 230, 255), "Freeze chance 60%" },
-    { "Zonde",       "Lightning on the nearest enemies",    "Zonde Lv.30",         K_TECH, 26, 1.60f, 36,  0,   0.25f, 2, 99, U_TECHNIQUE, RGB(255, 255, 120), "+2 strikes" },
+    { "Zonde",       "Lightning on the nearest enemies",    "Zonde Lv.30",         K_TECH, 30, 1.60f, 36,  0,   0.25f, 2, 99, U_TECHNIQUE, RGB(255, 255, 120), "+2 strikes" },
     { "Gizonde",     "Chain lightning",                     "Gizonde Lv.30",       K_TECH, 30, 2.00f, 130, 0,   0.25f, 6, 99, U_TECHNIQUE, RGB(230, 230, 90), "+4 chain jumps" },
     { "Grants",      "Holy pillar on the toughest enemy",   "Grants Lv.30",        K_TECH, 165, 2.25f, 50,  0,   0.50f, 1, 99, U_MIND,  RGB(255, 255, 230), "Bigger pillar (+30% area)" },
     { "Megid",       "Dark bolts, may curse (+10% HP)",        "Megid Lv.30",         K_TECH, 60, 2.20f, 14,  260, 2.00f, 2, 10,  U_LUCK,  RGB(160, 60, 200), "+1 bolt, +2 pierce, +7% curse" },
@@ -80,7 +80,7 @@ const ItemDef g_items[NUM_ITEMS] = {
     { "Hard Shield",  "Foes near you move slower",            "Shield of Delsaber",  K_BARRIER,0,  0,     110, 0,   0,    1, 0,  U_ARMS,  RGB(170, 190, 210), "Bigger aura, stronger slow", 0.5f },
     { "Sange & Yasha","Katana waves flanked by twin slashes", "Sange & Yasha",       K_WEAPON, 68.5, 1.10f, 210, 0,   0.35f, 2, 99, -1, RGB(230, 210, 255), "Katana + Twin Swords" },
     { "Final Impact", "Rifle line + a wide beam both ways",   "Final Impact",        K_GUN, 77.8   , 2.00f, 62,  580, 0.35f, 1, 99, -1, RGB(170, 235, 255), "Rifle + Launcher" },   // area = beam half-width, speed = beam length
-    { "Magical Piece","Fire spirals that throw lightning","Magical Piece", K_TECH, 50.1, 2.60f, 180, 1.8f,4.50f, 3, 99, -1, RGB(255, 170, 60),  "Gifoie + Gizonde" },
+    { "Magical Piece","Fire spirals that throw lightning","Magical Piece", K_TECH, 55, 2.60f, 180, 1.8f,4.50f, 3, 99, -1, RGB(255, 170, 60),  "Gifoie + Gizonde" },
     { "Snow Queen",   "Frost nova that heals and shields",    "Snow Queen",          K_TECH, 225.6 , 4.00f, 150, 0,   0.60f, 1, 99, -1, RGB(200, 245, 255), "Rabarta + Resta" },
     { "Meteor Smash",  "Mines that call down a shell",         "Meteor Smash",         K_TRAP, 49.9, 2.60f, 110, 300, 2.5f, 2, 99, -1, RGB(255, 120, 60),  "Damage Trap + Bazooka" },
     // gear sets: an evolved armor + an evolved barrier, both effects kept; the barrier slot is freed.
@@ -370,15 +370,15 @@ const EnemyDef g_enemies[NUM_ENEMIES] = {
     // and teleports away, Chaos Bringer charges down a red lane, Dark Gunner fires 3-shot bursts, Bulclaw walks and sends Claws.
     { "Dimenian",        "Arlan",          "dimenian",   24,   8,   52,  14,  1,   B_CHASE,      RGB(90, 140, 90),    0 },
     { "So Dimenian",     "Del-D",          "sodimenian", 95,   14,  58,  17,  4,   B_CHASE,      RGB(150, 90, 200),   0 },
-    { "Claw",            "Claw",           "claw",       30,   10,  100, 12,  2,   B_WOLF,       RGB(200, 200, 210),  0 },
+    { "Claw",            "Claw",           "claw",       20,   10,  95, 12,  2,   B_WOLF,       RGB(200, 200, 210),  0 },
     { "Delsaber",        "Delsaber",       "delsaber",   50,   12,  60,  15,  3,   B_DELSABER,       RGB(120, 140, 200),  0 },
     { "Chaos Sorcerer",  "Gran Sorcerer",  "chaossorcerer",140,12, 46,  16,  8,   B_SORCERER,   RGB(170, 70, 220),   0 },
     { "Dark Belra",      "Dark Belra",     "darkbelra",  440,  22,  40,  28,  25,  B_BELRA,      RGB(170, 140, 70),   0 },
     { "Chaos Bringer",   "Dark Bringer",   "chaosbringer",740, 26,  50,  30,  80,  B_BRINGER,      RGB(90, 80, 180),    0 },
     { "Dark Gunner",     "Death Gunner",   "darkgunner", 60,   12,  48,  15,  4,   B_GILLCHIC,   RGB(60, 120, 160),   0 },
-    { "Darvant",         "Ultimate Darvant","darvant",   20,   8,   110, 12,  1,   B_CHASE,      RGB(220, 220, 230),  0 },
+    { "Darvant",         "Ultimate Darvant","darvant",   15,   8,   105, 12,  1,   B_CHASE,      RGB(220, 220, 230),  0 },
     { "Dark Falz",       "Dark Falz",      "falz1",      200000,30, 0,   90,  500, B_FALZ,       RGB(170, 60, 60),    1 },   // form 1 (phase 3 of the fight, game.c fz_update)
-    { "La Dimenian",     "Merlan",         "ladimenian", 60,   0,   95,  14,  25,  B_RAPPY_RARE, RGB(200, 80, 220),   0 },
+    { "La Dimenian",     "Merlan",         "ladimenian", 45,   0,   90,  14,  25,  B_RAPPY_RARE, RGB(200, 80, 220),   0 },
     { "Bulclaw",         "Bulclaw",        "bulclaw",    240,  16,  28,  26,  10,  B_SPAWNER,    RGB(190, 190, 200),  0 },
     { "Dark Falz",       "Dark Falz",      "falz2",      250000,34, 0,   90,  0,   B_FALZ,       RGB(120, 220, 200),  1 },   // form 2 (phase 4): circles outside the rim
     { "Dark Falz",       "Dark Falz",      "falz3_wait", CFG_FZ5_HP,36, 0, 90, 0,   B_FALZ,       RGB(220, 200, 255),  1 },   // form 3 (Ultimate phase 5): in the glyph circle, game.c FZ_P5

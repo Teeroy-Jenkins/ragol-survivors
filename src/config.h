@@ -65,35 +65,35 @@
 
 // Dragon / Sil Dragon (also when it comes back in Endless)
 #define CFG_ATK_DRAGON_BREATH         0.50f       // breath fan, each fireball (Ultimate: each ice shard)
-#define CFG_ATK_DRAGON_DIVE           1.10f       // dive down the red lane
-#define CFG_ATK_DRAGON_TOUCH          0.70f       // touching it outside a dive
+#define CFG_ATK_DRAGON_DIVE           1.80f       // dive down the red lane
+#define CFG_ATK_DRAGON_TOUCH          0.90f       // touching it outside a dive
 
 // De Rol Le / Dal Ra Lie
-#define CFG_ATK_DRL_BEAM              1.10f       // beam across the raft
-#define CFG_ATK_DRL_BULLET            0.60f       // photon bullet fan, each bullet
-#define CFG_ATK_DRL_MINE              0.80f       // touching a floating mine
-#define CFG_ATK_DRL_DEBRIS            1.00f       // rocks from the ceiling
+#define CFG_ATK_DRL_BEAM              0.90f       // beam across the raft
+#define CFG_ATK_DRL_BULLET            0.55f       // photon bullet fan, each bullet
+#define CFG_ATK_DRL_MINE              0.50f       // touching a floating mine
+#define CFG_ATK_DRL_DEBRIS            0.90f       // rocks from the ceiling
 #define CFG_ATK_DRL_MINE_BURST        0.60f       // Ultimate: a mine that runs out bursts, each bullet
-#define CFG_ATK_DRL_LEAP              1.00f       // Ultimate: his leap over the raft
+#define CFG_ATK_DRL_LEAP              0.95f       // Ultimate: his leap over the raft
 
 // Vol Opt / Vol Opt ver.2, phase 1 (screens and pillars)
 #define CFG_ATK_VO1_PILLAR            1.30f       // shock from a red pillar you did not break in time
-#define CFG_ATK_VO1_DEBRIS            0.80f       // chunks from the ceiling
-#define CFG_ATK_VO1_MISSILE           0.40f       // homing missiles from the lit screen, each
+#define CFG_ATK_VO1_DEBRIS            0.90f       // chunks from the ceiling
+#define CFG_ATK_VO1_MISSILE           0.45f       // homing missiles from the lit screen, each
 #define CFG_ATK_VO1_PRISON            0.30f       // Ultimate: electric prison, each shock (one every 0.5 s)
 // phase 2 (Vol Opt himself)
-#define CFG_ATK_VO2_LASER             0.70f       // sweeping floor lasers
-#define CFG_ATK_VO2_MISSILE           0.40f       // homing missiles, each
-#define CFG_ATK_VO2_DEBRIS            0.80f       // chunks from the ceiling (from the 2nd overheat on)
+#define CFG_ATK_VO2_LASER             0.75f       // sweeping floor lasers
+#define CFG_ATK_VO2_MISSILE           0.45f       // homing missiles, each
+#define CFG_ATK_VO2_DEBRIS            1.00f       // chunks from the ceiling (from the 2nd overheat on)
 
 // Dark Falz (the Darvants' touch is ordinary enemy damage: their row in data.c)
 #define CFG_ATK_FZ2_BLAST             0.80f       // phase 2, Darvants: blast rings from the obelisk
 #define CFG_ATK_FZ3_BLAST             1.00f       // phase 3, first form: blast rings
-#define CFG_ATK_FZ3_ICE               0.40f       //   freezing lane
-#define CFG_ATK_FZ3_ORB               0.60f       //   orb volley, each orb
+#define CFG_ATK_FZ3_ICE               0.50f       //   freezing lane
+#define CFG_ATK_FZ3_ORB               0.65f       //   orb volley, each orb
 #define CFG_ATK_FZ4_BLAST             1.35f       // phase 4, second form: blast rings
-#define CFG_ATK_FZ4_ICE               0.54f       //   freezing lanes
-#define CFG_ATK_FZ4_ORB               0.81f       //   orb volley, each orb
+#define CFG_ATK_FZ4_ICE               0.60f       //   freezing lanes
+#define CFG_ATK_FZ4_ORB               0.80f       //   orb volley, each orb
 #define CFG_ATK_FZ5_GRANTS            1.50f       // phase 5, Ultimate: Grants pillar
 #define CFG_ATK_FZ5_MEGID             1.215f      //   Megid, each dark bolt
 #define CFG_ATK_FZ5_SLASH             1.80f       //   arm slash

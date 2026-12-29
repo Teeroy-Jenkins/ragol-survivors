@@ -1,6 +1,30 @@
 RAGOL SURVIVORS - PATCH NOTES
 
 
+Version 1.0.5 (2026-12-29) - Balance changes
+============================================
+
+Weapons and techniques
+- Zonde: damage 26 -> 30.
+- Magical Piece: damage 50 -> 55.
+
+Ruins enemies
+- Claw: HP 30 -> 20, a little slower.
+- Darvant: HP 20 -> 15, a little slower.
+- La Dimenian, the red box runner: HP 60 -> 45, a little slower.
+
+Boss attacks
+- Dragon: his dive +64% damage, touching him +29%.
+- De Rol Le: touching a mine -38% damage, beam -18%, falling rocks -10%,
+  photon bullets -8%. Ultimate: his leap -5%.
+- Vol Opt: homing missiles +13% damage in both phases. Falling chunks +13%
+  in the first phase and +25% in the second, floor lasers +7%.
+- Dark Falz, first form: freezing lane +25% damage, orbs +8%.
+- Dark Falz, second form: freezing lanes +11% damage, orbs -1%.
+
+Your progress is kept.
+
+
 Version 1.0.4 (2026-12-28) - Ready for the Xbox's hard drive
 ===========================================================
 
@@ -269,7 +293,7 @@ Version 0.9.9.0 (2026-12-24) - Phantasy Star Online link
 ========================================================
 
 Phantasy Star Online (Xbox)
-- Ragol Survivors is now a quest in Phantasy Star Singleplayer and its
+- Ragol Survivors is now a quest in Phantasy Star Single Player and its
   co-op version: "Survivors of Ragol", in the Hunter's Guild under VR.
 - Started from there, Exit takes you back to Phantasy Star Online.
 - Your runs earn reward tokens for the character who took the quest. Dr.
