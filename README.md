@@ -31,21 +31,21 @@ Progress is saved in `Documents\My Games\Ragol Survivors` on Windows and in `E:\
 
 ### Controller
 
-- Left stick/D-pad    move
-- A button            confirm / fire the Photon Blast when the gauge is full
-- B button            back
-- X button            toggle Photon Blast auto cast
-- Start button        pause (in a run) / back (in menus)
+- Left stick/D-pad:    move
+- A button:            confirm / fire the Photon Blast when the gauge is full
+- B button:            back
+- X button:            toggle Photon Blast auto cast
+- Start button:        pause (in a run) / back (in menus)
 
 ### Keyboard and mouse
 
-- WASD / arrow keys   move
-- Space (or Enter)    confirm / fire the Photon Blast when the gauge is full
-- Esc                 pause (in a run) / back (in menus)
-- C                   toggle Photon Blast auto cast (in a run) / banish an offer (level-up)
-- F                   reroll the offers (level-up)
-- Mouse               point to select, left click to choose, right click = back
-- Alt+Enter           fullscreen on / off (also in Options > System)
+- WASD / arrow keys:   move
+- Space (or Enter):    confirm / fire the Photon Blast when the gauge is full
+- Esc:                 pause (in a run) / back (in menus)
+- C:                   toggle Photon Blast auto cast (in a run) / banish an offer (level-up)
+- F:                   reroll the offers (level-up)
+- Mouse:               point to select, left click to choose, right click = back
+- Alt+Enter:           fullscreen on / off (also in Options > System)
 
 ## Build it yourself, on purpose even
 
