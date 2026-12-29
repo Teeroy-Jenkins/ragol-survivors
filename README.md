@@ -22,7 +22,8 @@ Download the newest version from this repository's **Releases** page.
 | | File | How |
 |---|---|---|
 | Windows | `RagolSurvivors-<version>-PC.zip` | Unzip the whole folder anywhere and run `RagolSurvivors.exe` |
-| Xbox | `RagolSurvivors-<version>-Xbox.zip` | Unzip it and start `RagolSurvivors.iso` in xemu, or on a modded Xbox that runs homebrew |
+| Xbox, hard drive | `RagolSurvivors-<version>-XboxHDD.zip` | Unzip it and copy the folder `Ragol Survivors` to your games folder (for example `E:\Games` or `F:\Games`) on a modded Xbox. Your dashboard lists it like any other game |
+| xemu, or a disc image | `RagolSurvivors-<version>-Xbox.zip` | Unzip it and start `RagolSurvivors.iso` in xemu, or on a modded Xbox that starts disc images |
 
 Progress is saved in `Documents\My Games\Ragol Survivors` on Windows and in `E:\UDATA\52530001` on the Xbox.
 
@@ -54,7 +55,7 @@ You need Windows, [MSYS2](https://www.msys2.org) in `C:\msys64` with the MinGW64
 
 1. **You will need to prep the files made from PSO's data.** They are not in the repository, only in the releases:
    - from the PC zip: move the `assets` folder, into this folder
-   - from `RagolSurvivors-<version>-build-files.zip`: move `chime_ephinea.h`, `font_pixel.h` and `ragol.ico`, into `src`
+   - from `RagolSurvivors-<version>-build-files.zip`: move `chime_ephinea.h`, `font_pixel.h`, `ragol.ico` and `titleimage.xbx`, into `src`
 2. **If this folder's path has spaces**, make a junction to it, because nxdk can't handle them:
    `mklink /J %USERPROFILE%\dev\ragol-survivors "<this folder>"`
 3. **Build:** double-click `build.bat`, or run `build.sh [xbox|pc|all]` It makes `RagolSurvivors.iso` and `ragol_pc.exe`.

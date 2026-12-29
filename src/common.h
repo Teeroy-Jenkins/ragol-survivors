@@ -101,6 +101,7 @@ int rng_int(int n);                        // 0..n-1
 int plat_month(void);                      // 1..12 from the console clock
 // pssp.c: started from PSO (quest "Survivors of Ragol"), going back there with reward tokens
 void pssp_init(void);
+int xbox_on_hdd(void);                     // Xbox: 1 = started from the hard drive, 0 = from a disc (image)
 int pssp_linked(void);                     // 1 = started from PSO: Exit goes back there
 void pssp_run(u32 meseta, int cleared, int area, int diff);   // a finished run
 int pssp_exit(void);                       // 0 = not started from PSO

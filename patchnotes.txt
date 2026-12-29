@@ -1,6 +1,18 @@
 RAGOL SURVIVORS - PATCH NOTES
 
 
+Version 1.0.4 (2026-12-28) - Ready for the Xbox's hard drive
+===========================================================
+
+- New download for modded consoles, "XboxHDD": the game as a folder, ready to
+  copy to the console's hard drive. No unpacking of a disc image needed.
+- Dashboards now show the full name "Ragol Survivors" and a picture of the
+  game, as they do for retail games. Before, the name was cut to "Ragol".
+- The title screen's version line reads "XboxHDD" when the game runs from the
+  hard drive.
+- The game itself plays the same, and your progress is kept.
+
+
 Version 1.0.3 (2026-12-28) - Characters keep their own body
 ===========================================================
 

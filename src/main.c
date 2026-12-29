@@ -8,6 +8,7 @@
 #include <hal/debug.h>
 #include <windows.h>
 #include <nxdk/mount.h>
+#include <nxdk/xbe.h>
 #include <xboxkrnl/xboxkrnl.h>
 #include "xgpu.h"
 #define SAVE_DIR "E:\\UDATA\\52530001"
@@ -120,6 +121,34 @@ int sf_move(int from, int to)
 }
 int sf_exists(int which) { char p[64]; sf_path(p, sizeof p, which); return GetFileAttributesA(p) != INVALID_FILE_ATTRIBUTES; }
 int sf_delete(int which) { char p[64]; sf_path(p, sizeof p, which); return DeleteFileA(p) != 0; }
+// What retail games leave in their folder of E:\UDATA for dashboards: the name and the title image (section $$XTIMAGE,
+// tools/xbetitle.js). Written once, when they aren't there.
+static void title_file(const char *path, const void *data, DWORD size)
+{
+    HANDLE h = CreateFileA(path, GENERIC_WRITE, 0, NULL, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (h == INVALID_HANDLE_VALUE) return;
+    DWORD n = 0; int ok = WriteFile(h, data, size, &n, NULL) && n == size;
+    CloseHandle(h);
+    if (!ok) DeleteFileA(path);
+}
+static void title_files(void)
+{
+    static const WCHAR name[] = { 0xFEFF, 'T','i','t','l','e','N','a','m','e','=','R','a','g','o','l',' ','S','u','r','v','i','v','o','r','s','\r','\n' };
+    CreateDirectoryA("E:\\UDATA", NULL); CreateDirectoryA(SAVE_DIR, NULL);
+    title_file(SAVE_DIR "\\TitleMeta.xbx", name, sizeof name);
+    if (GetFileAttributesA(SAVE_DIR "\\TitleImage.xbx") != INVALID_FILE_ATTRIBUTES) return;
+    PXBE_SECTION_HEADER s = nxXbeGetSectionByName("$$XTIMAGE");
+    if (!s || !NT_SUCCESS(XeLoadSection(s))) return;
+    title_file(SAVE_DIR "\\TitleImage.xbx", (const void *)s->VirtualAddress, s->FileSize);
+    XeUnloadSection(s);
+}
+// started from the console's hard drive (the XboxHDD version), not from a disc or disc image?
+int xbox_on_hdd(void)
+{
+    static char hd[] = "\\Device\\Harddisk"; const USHORT n = sizeof hd - 1;
+    STRING want = { n, n, hd }, start = { n, n, XeImageFileName->Buffer };
+    return XeImageFileName->Length >= n && RtlEqualString(&start, &want, TRUE);
+}
 #define SAVE_STEP(n)
 #define save_testwait(at)
 #else
@@ -880,6 +909,7 @@ int main(int argc, char **argv)
     (void)argc; (void)argv;
     xbox_video_init();
     nxMountDrive('E', "\\Device\\Harddisk0\\Partition1\\");
+    title_files();
     pssp_init();
     float auto_secs = 0, shot_every = 0; int fast = 0, auto_class = 0;
     (void)auto_secs; (void)shot_every; (void)auto_class;

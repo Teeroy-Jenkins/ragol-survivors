@@ -3100,7 +3100,7 @@ void menus_draw(void)
         gfx_ui(0);   // the corners of the whole frame, 16 px in (TVs crop the edges); bottom left: the planet is on the right
         {
 #ifdef NXDK
-            const char *on = pssp_linked() ? "PSSP" : "XBOX";
+            const char *on = pssp_linked() ? "PSSP" : xbox_on_hdd() ? "XboxHDD" : "XBOX";
 #else
             const char *on = pssp_linked() ? "PSSP" : "PC";   // (PSSP on PC: RS_PSSP, tests)
 #endif

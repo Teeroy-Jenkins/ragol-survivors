@@ -16,4 +16,9 @@ if (n) fs.writeFileSync(exe, b);
 console.log("[ PATHS    ] " + n + " build paths replaced");
 ' "$exe" "$(cygpath -m "$DEV")"
 [ -x "$NXDK_DIR/tools/cxbe/cxbe" ] || make -C "$NXDK_DIR/tools/cxbe"
-exec "$NXDK_DIR/tools/cxbe/cxbe" "$@"
+"$NXDK_DIR/tools/cxbe/cxbe" "$@"
+# the title and image for dashboards (this script runs from nxdk's makefile, so the project is found by its own path)
+here=$(cd "$(dirname "$0")/.." && pwd); for a in "$@"; do case $a in -OUT:*) xbe=${a#-OUT:};; esac; done
+img=$here/src/titleimage.xbx
+[ -f "$img" ] || { echo "src/titleimage.xbx is missing: it is in the release's build-files zip (README.md, \"Building\")" >&2; rm -f "$xbe"; exit 1; }
+"$node" "$here/tools/xbetitle.js" "$xbe" "$img" || { rm -f "$xbe"; exit 1; }
