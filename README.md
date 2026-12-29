@@ -2,13 +2,14 @@
 
 A fan-made Survivor-like inspired by Phantasy Star Online, built for the original Xbox and Windows.
 
-Pick one of PSO's 12 classes and a Section ID, then survive 15 minutes on Ragol. Your weapons, techniques and traps fire on
-their own while you walk. Level up, open red boxes for rare evolutions, then when all is said and done, step into the boss portal and experience doom.
+This was made with the intention of being a fun distraction to play inside of PSSP for the xbox, and so it targets the xbox hardware but performs well on PC. It has been tested on real xbox hardware.
+
+Pick one of PSO's 12 classes and a Section ID, then just go to town on them!!! 
 
 - Four stages, each with its boss: Forest (Dragon), Cave (De Rol Le), Mine (Vol Opt) and Ruins (Dark Falz)
 - Four difficulties, from Normal to Ultimate, and an endless mode after the boss
 - Rare evolutions and combination weapons, with a Recipe Book that fills in as you find them
-- MAGs with Photon Blasts, materials, character looks and records that carry over between runs
+- MAGs with Photon Blasts, materials, customizable character appearances and records
 
 Patch notes exist: [patchnotes.txt](patchnotes.txt)
 
