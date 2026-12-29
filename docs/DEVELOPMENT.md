@@ -23,6 +23,7 @@ documents here are the design notes that comments in the source refer to.
 | `tools/sheet.js` | contact sheet of sprites by name prefix (a trailing `$` = exact name, `COLS` env = columns), for checking art |
 | `tools/testiso.sh` | dev: builds the Xbox target into whichever of `test_a.iso` / `test_b.iso` xemu has not locked |
 | `tools/redboxtest.js` | dev: red boxes per run and stage against `CFG_REDBOX_EARLY` / `_LATE` (two bots that chase runners); run after changing runners, spawns or those values. Needs an exe built with `-DRS_BENCH` |
+| `tools/looktest.js` | dev: two runs in one session with different classes, every held weapon and facing: the graphics card's picture of the character against the CPU's (`RS_CLASSES`, `RS_EQCYCLE`, `RS_GPUCMP`); run after touching equip packs or the sprite atlas |
 | `tools/viewtest.sh` | dev: PC screen shapes (window -> frame sizes, clicks, the view changing size during play, portal placement); run after touching anything that draws or uses SCREEN_W / SCREEN_H |
 | `tools/ragol.c` | makes `assets/ragol.dat`, the map of the turning planet behind the title and the main menu |
 | `tools/looprec.c` | dev: `looprec SECS out.wav` records what Windows is playing (WASAPI loopback) and prints levels, to check xemu audio |
@@ -83,7 +84,7 @@ title screen or the next run; `RS_MUSICLOG=1` prints which song starts (PC). ADX
 
 1. Add a "Version x.y.z" entry at the top of `patchnotes.txt`.
 2. `build.sh all`, then `tools/portable.sh` (it leaves a `dist/` folder alone while the game runs from it).
-3. Run the tests: `tools/savetest.js`, `magtest.js`, `leaptest.js`, `runnertest.js`, `padtest.js` (each needs the exe's path),
+3. Run the tests: `tools/savetest.js`, `magtest.js`, `leaptest.js`, `runnertest.js`, `padtest.js`, `looktest.js` (each needs the exe's path),
    `tools/ulttest.sh`, `viewtest.sh` and `vstress.sh`.
 4. `tools/release.sh` puts the files for a GitHub release in `dist/release/`.
 

@@ -96,6 +96,12 @@ static int s_ncore, s_ngcore;   // core sprites.dat counts (ids / groups below t
 static FILE *s_pk_f;
 static SpriteRec *s_pk_rec; static const u8 **s_pk_ptr; static u8 *s_pk_var;
 static int s_pk_n; static long s_pk_data; static u32 s_pk_ds;
+// Every class's pack gets the same ids and groups (s_ncore.. / s_ngcore..). What the GPU keeps by id or group (atlas entries,
+// palettes, stamps) counts for one pack only: s_pk_serial steps when another file is opened (1.0.3: a class played after another
+// one wore that one's body, weapon and colours).
+static u32 s_pk_serial; static char s_pk_file[24];
+#define ID_SERIAL(id) ((id) < s_ncore ? 0 : s_pk_serial)
+#define GRP_SERIAL(g) ((g) < s_ngcore ? 0 : s_pk_serial)
 #define PK_BLOCKS 8
 static struct { char pre[28]; int i0, i1; u8 *buf; } s_pk_blk[PK_BLOCKS];
 #define SREC(id) ((id) < s_ncore ? &s_spr[id] : &s_pk_rec[(id) - s_ncore])
@@ -393,11 +399,13 @@ void gfx_pack_close(void)
     memset(s_spr_hash, 0xFF, sizeof s_spr_hash);
     for (int i = 0; i < s_ncore; i++) hash_add(i);
 }
+static void atl_forget_pack(void);
 // opens assets/<file> (an equip pack); 0 = missing / bad (the game then shows the starting weapon)
 int gfx_pack_open(const char *file)
 {
     gfx_pack_close();
     if (s_ncore <= 0) return 0;
+    if (strcmp(s_pk_file, file)) { s_pk_serial++; snprintf(s_pk_file, sizeof s_pk_file, "%s", file); atl_forget_pack(); }   // the same class again: its sprites are still right
     FILE *f = fopen(asset_path(file), "rb");
     if (!f) return 0;
     u8 hdr[16]; u32 ng, ns, ds;
@@ -650,6 +658,11 @@ static void atl_rebuild(void)
         s_ate[h] = old[i]; s_ate_n++;
     }
 }
+// another equip pack: the last one's sprites are forgotten (gen 0 = no page's; their room comes back when the page is emptied)
+static void atl_forget_pack(void)
+{
+    if (s_ate) for (int i = 0; i < ATL_HASH; i++) if (s_ate[i].id > s_ncore) s_ate[i].gen = 0;   // (id = sprite + 1)
+}
 static int atl_init(void)
 {
     if (s_atp) return 1;
@@ -798,7 +811,7 @@ static const AtlEnt *atl_get(int id, const SpriteRec *d)
 // additive pass), 2 = silhouette without light entries, 3 = silhouette of every entry
 static int atl_pal(int group, const u32 *pal, uint64_t pkey, int kind, u32 solid)
 {
-    struct { int g, kind; u32 solid; u32 pad; uint64_t pk; } kb = { group, kind, kind >= 2 ? solid : 0, 0, pkey };
+    struct { int g, kind; u32 solid; u32 serial; uint64_t pk; } kb = { group, kind, kind >= 2 ? solid : 0, GRP_SERIAL(group), pkey };
     uint64_t key = rg_key(0, &kb, sizeof kb);
     int s = rg_pal(key, NULL);
     if (s < 0) {
@@ -937,7 +950,7 @@ static int gpu_sprite(int id, const SpriteRec *d, const u32 *pal, uint64_t pkey,
     float x1 = x0 + d->w * scale, y1 = y0 + d->h * scale;
     rg_clip(OX + s_cx0, s_cy0, OX + s_cx1, s_cy1);
     for (int layer = 0; layer < (as && !solid ? 2 : 1); layer++) {
-        uint64_t k = rg_key(rg_key(0, "spr", 3), (int[4]){ id, layer, (int)solid, (int)(pkey >> 32) }, 16);
+        uint64_t k = rg_key(rg_key(0, "spr", 3), (int[5]){ id, layer, (int)solid, (int)(pkey >> 32), (int)ID_SERIAL(id) }, 20);
         k = rg_key(k, &pkey, 8);
         RgStamp st; u32 *px; int sd;
         int got = rg_stamp(k, d->w, d->h, &st, &px, &sd);
@@ -1078,7 +1091,7 @@ static void sprite_solid_ex(int id, int x, int y, u32 c, int flip)
     const SpriteRec *d = SREC(id);
     if (GPU_ON && gpu_spr8(id, d, s_pal[d->group][0], 0, x, y, flip, 1, 256, c | 0xFF000000u, 1)) return;   // (light pixels too, as the CPU)
     if (GPU_ON) {   // the CPU silhouette fills light pixels too: a solid stamp with every pixel (as = 0 key)
-        uint64_t k = rg_key(rg_key(0, "sol", 3), (int[2]){ id, (int)c }, 8);
+        uint64_t k = rg_key(rg_key(0, "sol", 3), (int[3]){ id, (int)c, (int)ID_SERIAL(id) }, 12);
         const u8 *b0 = SDATA(d); if (!b0) return;
         RgStamp st; u32 *px; int sd; int got = rg_stamp(k, d->w, d->h, &st, &px, &sd);
         if (got == 0) for (int r = 0; r < d->h; r++) {

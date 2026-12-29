@@ -862,6 +862,13 @@ void menus_update(const Input *in, float dt)
             audio_sfx(SFX_CONFIRM);
             s_cfg.diff = s_sel;
             if (!s_demo) { g_save.last_class = (u8)s_cfg.cls; g_save.last_secid = (u8)s_cfg.secid; g_save.last_diff = (u8)s_cfg.diff; }
+#ifndef NXDK
+            if (getenv("RS_CLASSES")) {   // PC test (tools/looktest.js): "11,0" = the class of the 1st, 2nd... run of one session
+                static int run; const char *p = getenv("RS_CLASSES");
+                for (int k = 0; k < run && strchr(p, ','); k++) p = strchr(p, ',') + 1;
+                s_cfg.cls = atoi(p) % NUM_CLASSES; run++;
+            }
+#endif
             game_start(&s_cfg);
             go(M_RUN);
         }

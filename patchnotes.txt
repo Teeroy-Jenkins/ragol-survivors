@@ -1,6 +1,14 @@
 RAGOL SURVIVORS - PATCH NOTES
 
 
+Version 1.0.3 (2026-12-28) - Characters keep their own body
+===========================================================
+
+- Fixed: after a run with one character, the next run with another one could
+  show body parts, weapons and colors of the first, changing with every
+  weapon you equipped. It happened to every character, on every stage.
+
+
 Version 1.0.2 (2026-12-27) - Ultimate boss rooms
 =================================================
 

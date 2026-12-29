@@ -7598,6 +7598,12 @@ static void draw_player(int sx, int sy)
     if (passive() == PASS_HEAVY && P.hp < P.maxhp * 0.35f && P.hp > 0)   // HUcast Heavy Frame active: a pulsing red glow
         gfx_glow(sx, sy - 22, 38, gfx_col_scale(RGB(170, 30, 15), 150 + (int)(70 * sinf(s_time * 8))));
     int sd = P.dir, id = s_spr_player[sd], bob = 0, wid = -1; const int *lay = s_lay_player[sd];
+#ifndef NXDK
+    if (getenv("RS_EQCYCLE")) {   // PC test (tools/looktest.js): another weapon look and facing every 0.05 s
+        int k = (int)(s_time * 20), l = k % NUM_LOOKS; sd = P.dir = k % 8; id = s_spr_player[sd]; lay = s_lay_player[sd];
+        if (k_look_pose[g_classes[s_cfg.cls].model - 'A'][l] >= 0 && l != s_look) { s_look = l; s_eq_dirty = 1; }
+    }
+#endif
     barrier_sprites(); equip_refresh();
     int bid = s_spr_bar[P.dir];
     if (P.moving && s_spr_run_nf) {
