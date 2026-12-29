@@ -1,21 +1,21 @@
 # Ragol Survivors
 
-A fan-made Survivor-like inspired by Phantasy Star Online, for the original Xbox and Windows.
+A fan-made Survivor-like inspired by Phantasy Star Online, built for the original Xbox and Windows.
 
 Pick one of PSO's 12 classes and a Section ID, then survive 15 minutes on Ragol. Your weapons, techniques and traps fire on
-their own while you walk. Level up, open red boxes for rare evolutions, then step into the boss portal.
+their own while you walk. Level up, open red boxes for rare evolutions, then when all is said and done, step into the boss portal and experience doom.
 
 - Four stages, each with its boss: Forest (Dragon), Cave (De Rol Le), Mine (Vol Opt) and Ruins (Dark Falz)
 - Four difficulties, from Normal to Ultimate, and an endless mode after the boss
 - Rare evolutions and combination weapons, with a Recipe Book that fills in as you find them
 - MAGs with Photon Blasts, materials, character looks and records that carry over between runs
 
-What changed in each version: [patchnotes.txt](patchnotes.txt).
+Patch notes exist: [patchnotes.txt](patchnotes.txt).
 
-> **Private.** The game's art and music come from Phantasy Star Online, so the releases are not for sharing. Phantasy Star
-> Online is a property of SEGA. SEGA is not affiliated with this game.
+> DISCLAIMER: AI tools were used in making this game. Some of the game's art and music come from or is derived from Phantasy Star Online.
+> Phantasy Star Online is a property of SEGA. SEGA is not affiliated with this game.
 
-## Playing
+## Installing
 
 Download the newest version from this repository's **Releases** page.
 
@@ -47,7 +47,7 @@ Progress is saved in `Documents\My Games\Ragol Survivors` on Windows and in `E:\
 -Mouse               point to select, left click to choose, right click = back
 -Alt+Enter           fullscreen on / off (also in Options > System)
 
-## Building
+## Build it yourself, on purpose even
 
 You need Windows, [MSYS2](https://www.msys2.org) in `C:\msys64` with the MinGW64 versions of gcc and SDL2 plus make,
 [Node.js](https://nodejs.org), and for the Xbox version [nxdk](https://github.com/XboxDev/nxdk) in `%USERPROFILE%\dev\nxdk`
