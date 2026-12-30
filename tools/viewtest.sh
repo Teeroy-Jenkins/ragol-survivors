@@ -38,7 +38,7 @@ export -f game fit click cycle portal
 1080x1920 1080x720+0+600 854x570
 0x0 0x0+0+0 854x480"
   # the pause page's rows, top to bottom: 0 Resume, 1 Recipes, 2 Options, 3 Quit run
-  for c in "1920x1080 960,316 1" "1920x1200 742,378 1" "1920x1200 742,560 3" "3440x1440 1375,426 1" "3440x1440 1375,546 2" "5120x1440 2215,426 1" "5120x1440 600,426 -1" "1600x1200 800,410 1"; do echo "click $c"; done
+  for c in "1920x1080 960,316 1" "1920x1080 760,316 -1" "1920x1200 900,378 1" "1920x1200 900,560 3" "3440x1440 1600,426 1" "3440x1440 1600,546 2" "5120x1440 2450,426 1" "5120x1440 600,426 -1" "1600x1200 800,410 1"; do echo "click $c"; done
   for a in 0 1 2 3; do
     echo "cycle field$a '--auto 15 --class $a' RS_GPU=0 RS_AREA=$a RS_MAG=0:20 RS_T0=500 RS_HP=99999"
     echo "cycle boss$a '--auto 15 --class 8' RS_GPU=0 RS_AREA=$a RS_ARENA=1 RS_HP=99999"

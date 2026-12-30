@@ -1310,23 +1310,10 @@ static void draw_class_select(void)
     }
     // stats in their own inset box (like the MAG screen); fixed layout, so nothing jumps between locked and open
     gfx_panel_ex(x + 10, y + 76, 276, 4 * 22 + 14, 235);
-    // (1.0.6) with the character's materials and the equipped MAG; damage, area and cooldown per kind instead of ATP / MST
-    ClassStats cs; class_stats(s_sel, &cs);
-    stat_bar(x + 22, y + 82, "HP", (int)cs.maxhp, 220, RGB(70, 220, 90));
-    stat_bar(x + 22, y + 99, "Speed", c->speed, 160, RGB(240, 220, 90));
-    {   static const char *const kn[3] = { "Melee", "Gun", "Tech" }, *const rn[3] = { "Damage", "Area", "Cooldown" };
-        const float *v[3] = { cs.dmg, cs.area, cs.cd }; char b[12];
-        for (int k = 0; k < 3; k++) {
-            int xr = x + 152 + k * 58, y0 = y + 118;
-            const char *h = k == 2 && c->android ? "Trap" : kn[k];
-            gfx_ftext(FA_BODY, xr - gfx_ftext_width(FA_BODY, h), y0, h, RGB(120, 190, 255));
-            for (int r = 0; r < 3; r++) {
-                if (!k) gfx_ftext(FA_BODY, x + 22, y0 + 14 + r * 14, rn[r], RGB(200, 210, 230));
-                snprintf(b, sizeof b, "%d%%", (int)(v[r][k] * 100 + 0.5f));
-                gfx_ftext(FA_BODY, xr - gfx_ftext_width(FA_BODY, b), y0 + 14 + r * 14, b, RGB(255, 255, 255));
-            }
-        }
-    }
+    stat_bar(x + 22, y + 85, "HP", c->hp, 160, RGB(70, 220, 90));
+    stat_bar(x + 22, y + 107, "ATP", c->atp, 160, RGB(240, 110, 80));
+    stat_bar(x + 22, y + 129, "MST", c->mst, 160, RGB(120, 140, 255));
+    stat_bar(x + 22, y + 151, "Speed", c->speed, 160, RGB(240, 220, 90));
     // starting weapon: icon in front, name + what it does under it
     int sy = y + 194;
     gfx_ftext(FA_SMALL, x + 16, sy, "STARTS WITH", RGB(120, 190, 255));

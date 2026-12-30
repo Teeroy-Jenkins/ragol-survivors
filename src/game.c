@@ -848,6 +848,9 @@ static void pickup_add(int type, float x, float y, float value)
 #define RESTA_CONV(s) ((0.30f + 0.70f * (s)) * CFG_RESTA_SHIELD)
 #define SHIELD_CAPF(s) (CFG_SHIELD_CAP_LV1 + (CFG_SHIELD_CAP_MAX - CFG_SHIELD_CAP_LV1) * ((s) - 0.10f) / 0.90f)
 static float shield_max(void);
+#ifndef NXDK
+static void pause_text_check(void);
+#endif
 // fused units held that contain base unit u (lead or other part)
 static int fused_with(int u, int *lead)
 {
@@ -991,7 +994,7 @@ static float shield_max(void)   // the most shield you can hold, HP
     if (find_slot(I_SNOWQUEEN)) s = 1;
     return s > 0 ? P.maxhp * SHIELD_CAPF(s) : 0;
 }
-// ---- the numbers of the stat screens (pause menu, class select), per item kind, as the hits use them (wdmg / warea / wcd /
+// ---- the numbers of the pause menu's stats, per item kind, as the hits use them (wdmg / warea / wcd /
 // damage_enemy). What only lasts a few seconds (Shifta, Elemental Flow, crit streaks, Photon Blasts ...) is not in them
 static float stat_dmg(int k)
 {
@@ -1003,20 +1006,6 @@ static float stat_dmg(int k)
 static float stat_crit(int k) { return MINF(1, P.crit + (sid() == SID_SKYLY && k == K_WEAPON ? 0.08f : 0)); }
 static float stat_knock(int k) { return P.knock_k * (k == K_WEAPON ? P.melee_knock : 1); }
 static int stat_kind(int col, int cls) { return col == 0 ? K_WEAPON : col == 1 ? K_GUN : g_classes[cls].android ? K_TRAP : K_TECH; }
-void class_stats(int cls, ClassStats *out)
-{
-    static Player keep; RunConfig cfg = s_cfg;   // recompute() works on P and s_cfg: borrowed, then put back
-    keep = P;
-    memset(&P, 0, sizeof P);
-    P.gear[0].id = P.gear[1].id = -1; P.level = 1;
-    P.mag = g_save.mag_eq % NUM_MAGS; P.mag_lv = mag_level(g_save.mag_exp[P.mag]);
-    mag_stats(P.mag, P.mag_lv, P.mag_st);
-    s_cfg.cls = cls; s_cfg.secid = SID_GREENILL;   // picked later: one that changes none of these
-    recompute();
-    out->maxhp = P.hp = P.maxhp;   // (full HP: no low-HP bonus)
-    for (int c = 0; c < 3; c++) { int k = stat_kind(c, cls); out->dmg[c] = stat_dmg(k); out->area[c] = P.area_k[k]; out->cd[c] = P.cd_k[k]; }
-    P = keep; s_cfg = cfg;
-}
 static float shield_add(float v)   // returns what went in: nothing while it is broken or full
 {
     v = MINF(v, shield_max() - P.shield);
@@ -3753,10 +3742,12 @@ void game_start(const RunConfig *cfg)
         char t[128];
         for (int it = 0; it < NUM_ITEMS; it++) {
             const ItemDef *d = &g_items[it];
+            for (int e = 0; e < 3; e++) TCHK("pause-item", item_slot_name(it, e), gfx_text_width(item_slot_name(it, e)), is_gear(it) ? 169 : 151);   // the pause menu's Equipment columns
             TCHK("levelup-new", d->desc, gfx_text_width(d->desc), 370);
             if (gfx_text_width_condensed(d->desc) > 370) printf("CUT  levelup-new %s\n", d->desc);
             for (int c = 0; c < NUM_CLASSES; c++) if (g_classes[c].start_item == it) TCHK("start-item", d->desc, gfx_ftext_width(FA_BODY, d->desc), 236);
         }
+        for (int u = 0; u < NUM_UNITS; u++) for (int e = 0; e < 2; e++) for (int lv = 1; lv <= g_units[u].max; lv++) TCHK("pause-unit", unit_name_lv(u, lv, e), gfx_text_width(unit_name_lv(u, lv, e)), 167);
         for (int u = 0; u < NUM_BASE_UNITS; u++) for (int lv = 1; lv <= 5; lv++) {
             char sc[72]; scale_text(g_units[u].desc, (float)lv, sc, sizeof sc);
             snprintf(t, sizeof t, lv == 1 ? "%s" : "Total %s", lv == 1 ? g_units[u].desc : sc);
@@ -3785,6 +3776,7 @@ void game_start(const RunConfig *cfg)
         TCHK("boss-bar", "Ultimate Darvants", gfx_text_width("Ultimate Darvants"), 144);
         for (int p = 0; p < NUM_PB; p++) TCHK("mag-card-pb", g_pbs[p].name, gfx_ftext_width(FA_SMALL, g_pbs[p].name), 88);
         recipes_text_check();
+        pause_text_check();
         for (int c = 0; c < NUM_CLASSES; c++) {
             TCHK("class-sig1", g_classes[c].passive_text, gfx_ftext_width(FA_BODY, g_classes[c].passive_text), 264);
             TCHK("class-sig2", g_classes[c].passive_text2, gfx_ftext_width(FA_BODY, g_classes[c].passive_text2), 264);
@@ -8787,64 +8779,141 @@ static const char *upgrade_text(int it, int lv, char *buf, int n)
     return buf;
 }
 
-// ---- pause menu stat sheet (1.0.6): the panels left and right of the buttons
-static void stat_val(int xr, int y, const char *s, u32 c) { gfx_ftext(FA_BODY, xr - gfx_ftext_width(FA_BODY, s), y, s, c); }
-static void stat_pair(int x, int w, int y, const char *name, const char *v)   // "name ... value" in one half of a panel
+// ---- pause menu stat sheet (1.0.6, user's layout A): You on the left of the buttons, one window per kind of attack on the
+// right. Values are bonuses over a plain character ("+139%", not 239%), and only what differs from it is listed: Max HP and
+// Armor always, the attack windows' five common rows always (a faint dash = no change), so the three can be compared
+#define PS_Y 86
+#define PS_H 160
+#define PS_AW 118                         // an attack window's width; its rows: PS_AW - 2 * PS_PAD
+#define PS_PAD 7
+#define PS_CX 114                         // the Character window: x of the first stat column (the picture is left of it) and a column's width
+#define PS_CW 118
+#define PB_W 94                           // the buttons
+typedef struct { const char *name; char val[16]; int dim; } StatRow;
+static void stat_add(StatRow *r, int *n, const char *name, const char *val, int dim)
 {
-    gfx_ftext(FA_BODY, x, y, name, RGB(190, 200, 220));
-    stat_val(x + w, y, v, RGB(255, 255, 255));
+    r[*n].name = name; snprintf(r[*n].val, sizeof r[*n].val, "%s", val); r[*n].dim = dim; (*n)++;
 }
-static const char *pct(float v)   // 1 = "100%"
+static int pct_of(float v) { return (int)floorf(v * 100 + 0.5f); }
+static void stat_bonus(StatRow *r, int *n, const char *name, float v, int always)   // v: 1 = plain. Left out (or a dash) when it rounds to no change
 {
-    static char b[4][12]; static int i; i = (i + 1) & 3;
-    snprintf(b[i], sizeof b[i], "%d%%", (int)(v * 100 + 0.5f));
-    return b[i];
+    char b[16]; int d = pct_of(v) - 100;
+    if (d) { snprintf(b, sizeof b, "%s%d%%", d > 0 ? "+" : "", d); stat_add(r, n, name, b, 0); }
+    else if (always) stat_add(r, n, name, "-", 1);
+}
+static void stat_share(StatRow *r, int *n, const char *name, float v)   // v: 0 = none
+{
+    char b[12];
+    if (pct_of(v)) { snprintf(b, sizeof b, "%d%%", pct_of(v)); stat_add(r, n, name, b, 0); }
+}
+static void stat_count(StatRow *r, int *n, const char *name, int v, const char *plus)
+{
+    char b[12];
+    if (v) { snprintf(b, sizeof b, "%s%d", plus, v); stat_add(r, n, name, b, 0); }
+}
+static int stat_pitch(int rows) { int p = (PS_H - 32) / (rows > 0 ? rows : 1); return p > 18 ? 18 : p; }
+static void stat_rows(int x, int w, int p, const StatRow *r, int n)
+{
+    for (int i = 0, y = PS_Y + 28; i < n; i++, y += p) {
+        gfx_ftext(FA_BODY, x, y, r[i].name, r[i].dim ? RGB(98, 114, 146) : RGB(190, 200, 220));
+        gfx_ftext(FA_BODY, x + w - gfx_ftext_width(FA_BODY, r[i].val), y, r[i].val, r[i].dim ? RGB(98, 114, 146) : RGB(255, 255, 255));
+    }
+}
+static void pause_portrait(int x, int y, int w, int h)   // you as you stand in the run: appearance, equipped weapon and barrier, twice the size
+{
+    int id = s_spr_player[0], bid = s_spr_bar[0], wid = -1, fx = x + w / 2, fy = y + h - 14; const int *lay = s_lay_player[0];
+    if (s_eq_ready) { id = s_eq_body[0][0]; lay = s_eq_lay[0][0]; bid = s_eq_bar[0][0]; wid = s_eq_wpn[0][0]; }
+    gfx_rect_blend(x, y, w, h, RGB(4, 12, 30), 150);
+    gfx_frame(x, y, w, h, RGB(45, 75, 120));
+    if (id < 0) return;
+    gfx_ellipse_blend(fx, fy, 28, 9, RGB(0, 0, 0), 130);
+    gfx_clip(x + 1, y + 1, w - 2, h - 2);
+    player_draw_ids(s_cfg.cls, &s_app, id, lay, fx, fy, 2, 0, SPR_NORMAL, 0);
+    if (bid >= 0) gfx_sprite_scaled(bid, fx, fy, 2, 0, 0);
+    if (wid >= 0) gfx_sprite_scaled(wid, fx, fy, 2, 0, 0);
+    gfx_clip_reset();
+}
+static void pause_perks(int x, int w, int top)   // your class signature and Section ID bonus along the bottom, while the stats leave room for them
+{
+    const ClassDef *c = &g_classes[s_cfg.cls]; const SecIdDef *d = &g_secids[sid()];
+    const char *t[3] = { c->passive_text, c->passive_text2, d->perk }; int n = 0, i0 = 0, y;
+    for (int i = 0; i < 3; i++) if (t[i] && t[i][0]) n += gfx_ftext_width(FA_BODY, t[i]) > w ? 2 : 1;
+    if (PS_Y + PS_H - 14 - n * 15 < top) { i0 = 2; n = gfx_ftext_width(FA_BODY, t[2]) > w ? 2 : 1; }   // no room for both: the Section ID bonus alone
+    y = PS_Y + PS_H - 9 - n * 15;
+    if (y - 5 < top) return;
+    gfx_line(x, y - 5, x + w, y - 5, RGB(45, 75, 120));
+    for (int i = i0; i < 3; i++) if (t[i] && t[i][0]) y += 15 * wrap_text_f(FA_BODY, x, y, w, 15, t[i], i == 2 ? d->color : RGB(255, 240, 200), 2);
 }
 static void pause_stats(void)
 {
-    const int y0 = 86, h = 160, w = 268, lx = 8, rx = WIDE_W - 8 - w, hw = 118, x2 = 132;   // hw: a half's width, x2: where the second starts
-    char b[24];
-    gfx_panel(lx, y0, w, h);
-    gfx_text_shadow(lx + 10, y0 + 6, "Character", RGB(140, 160, 200));
-    int y = y0 + 30, p = 18, a = lx + 10, c = lx + 8 + x2;
-    snprintf(b, sizeof b, "%d", (int)P.maxhp); stat_pair(a, hw, y, "Max HP", b);
-    stat_pair(c, hw, y, "Armor", dec_text(P.armor, 1, 1)); y += p;
-    stat_pair(a, hw, y, "Dmg taken", pct(P.dmg_taken));
-    stat_pair(c, hw, y, "Dodge", pct(MINF(1, P.dodge))); y += p;
-    snprintf(b, sizeof b, "%s/s", dec_text(P.regen, 2, 1)); stat_pair(a, hw, y, "HP regen", b);
-    snprintf(b, sizeof b, "%d", (int)(shield_max() + 0.5f)); stat_pair(c, hw, y, "Max shield", b); y += p;
-    snprintf(b, sizeof b, "%d", P.bubble_max); stat_pair(a, hw, y, "Bubbles", b);
-    stat_pair(c, hw, y, "Slow aura", pct(P.slow)); y += p;
-    stat_pair(a, hw, y, "Move speed", pct(P.speed / CFG_PLAYER_SPEED));
-    stat_pair(c, hw, y, "Pickup", pct(P.pickup_r / CFG_PICKUP_RADIUS)); y += p;
-    stat_pair(a, hw, y, "EXP gain", pct(P.exp_mult));
-    stat_pair(c, hw, y, "Meseta gain", pct(sid() == SID_YELLOWBOZE ? CFG_YELLOWBOZE_MESETA : 1)); y += p;
-    stat_pair(a, hw, y, "Luck", pct(P.luck));
-    stat_pair(c, hw, y, "PB charge", pct(P.pb_rate));
+    StatRow l[8], o[8], k3[3][10]; int nl = 0, no = 0, nk[3] = { 0, 0, 0 }, most = 0; char b[12];
+    // you: what keeps you alive | the rest
+    snprintf(b, sizeof b, "%d", (int)P.maxhp); stat_add(l, &nl, "Max HP", b, 0);
+    stat_add(l, &nl, "Armor", dec_text(P.armor, 1, 1), 0);
+    stat_bonus(l, &nl, "Dmg taken", P.dmg_taken, 0);
+    stat_share(l, &nl, "Dodge", MINF(1, P.dodge));
+    if (P.regen >= 0.005f) { snprintf(b, sizeof b, "%s/s", dec_text(P.regen, 2, 1)); stat_add(l, &nl, "HP regen", b, 0); }
+    stat_count(l, &nl, "Max shield", (int)(shield_max() + 0.5f), "");
+    stat_count(l, &nl, "Bubbles", P.bubble_max, "");
+    stat_share(l, &nl, "Slow aura", P.slow);
+    stat_bonus(o, &no, "Speed", P.speed / CFG_PLAYER_SPEED, 0);
+    stat_bonus(o, &no, "Pickup", P.pickup_r / CFG_PICKUP_RADIUS, 0);
+    stat_share(o, &no, "Luck", P.luck);
+    stat_bonus(o, &no, "EXP", P.exp_mult, 0);
+    stat_bonus(o, &no, "Meseta", sid() == SID_YELLOWBOZE ? CFG_YELLOWBOZE_MESETA : 1, 0);
+    stat_bonus(o, &no, "PB charge", P.pb_rate, 0);
+    const int cw = (WIDE_W - PB_W) / 2 - 6 - 8;   // from the screen's edge to the buttons
+    gfx_panel(8, PS_Y, cw, PS_H);
+    gfx_text_shadow(18, PS_Y + 6, g_classes[s_cfg.cls].name, g_classes[s_cfg.cls].color);
+    gfx_text_shadow(8 + cw - 10 - gfx_text_width(g_secids[s_cfg.secid].name), PS_Y + 6, g_secids[s_cfg.secid].name, g_secids[s_cfg.secid].color);
+    pause_portrait(16, PS_Y + 27, 88, PS_H - 35);
+    int rows = nl > no ? nl : no, p = stat_pitch(rows), c2 = 8 + cw - 10 - PS_CW;
+    stat_rows(PS_CX, PS_CW, p, l, nl);
+    stat_rows(c2, PS_CW, p, o, no);
+    pause_perks(PS_CX, c2 + PS_CW - PS_CX, PS_Y + 28 + rows * p);
 
-    gfx_panel(rx, y0, w, h);
-    gfx_text_shadow(rx + 10, y0 + 6, "Attack", RGB(140, 160, 200));
-    static const char *const kn[3] = { "Melee", "Gun", "Tech" }, *const rn[5] = { "Damage", "Area", "Cooldown", "Crit chance", "Knockback" };
-    const int cx[3] = { rx + 158, rx + 208, rx + 258 };   // the columns' right edges
-    y = y0 + 9; p = 14;
-    for (int k = 0; k < 3; k++) stat_val(cx[k], y, k == 2 && g_classes[s_cfg.cls].android ? "Trap" : kn[k], RGB(140, 160, 200));
-    y = y0 + 28;
-    for (int r = 0; r < 5; r++, y += p) {
-        gfx_ftext(FA_BODY, rx + 10, y, rn[r], RGB(190, 200, 220));
-        for (int k = 0; k < 3; k++) {
-            int kd = stat_kind(k, s_cfg.cls);
-            stat_val(cx[k], y, pct(r == 0 ? stat_dmg(kd) : r == 1 ? P.area_k[kd] : r == 2 ? P.cd_k[kd] : r == 3 ? stat_crit(kd) : stat_knock(kd)), RGB(255, 255, 255));
+    // your attacks, per kind; the last window: techniques, for androids traps
+    const int trap = g_classes[s_cfg.cls].android;
+    for (int k = 0; k < 3; k++) {
+        StatRow *r = k3[k]; int *n = &nk[k], kd = stat_kind(k, s_cfg.cls);
+        stat_bonus(r, n, "Damage", stat_dmg(kd), 1);
+        stat_bonus(r, n, "Area", P.area_k[kd], 1);
+        stat_bonus(r, n, "Cooldown", P.cd_k[kd], 1);
+        snprintf(b, sizeof b, "%d%%", pct_of(stat_crit(kd))); stat_add(r, n, "Crit rate", b, pct_of(stat_crit(kd)) == 5);   // (everyone has 5%)
+        stat_bonus(r, n, "Knock", stat_knock(kd), 1);
+        if (pct_of(P.crit_dmg) != 200) { snprintf(b, sizeof b, "%d%%", pct_of(P.crit_dmg)); stat_add(r, n, "Crit dmg", b, 0); }
+        if (k == 1) { stat_count(r, n, "Shots", P.gun_count, "+"); stat_count(r, n, "Pierce", P.gun_pierce, "+"); }
+        if (k == 1 || (k == 2 && !trap)) stat_bonus(r, n, "Shot spd", P.proj_k, 0);
+        if (k == 2 && !trap) {   // (androids have no techniques)
+            stat_count(r, n, "Chain jumps", P.chain_bonus, "+");
+            if (sid() == SID_BLUEFULL) stat_add(r, n, "Freeze", "+10%", 0);
         }
+        if (*n > most) most = *n;
     }
-    y += 4; a = rx + 10; c = rx + 8 + x2;
-    gfx_line(rx + 10, y - 2, rx + w - 10, y - 2, RGB(45, 75, 120));
-    stat_pair(a, hw, y, "Crit damage", pct(P.crit_dmg));
-    stat_pair(c, hw, y, "Shot speed", pct(P.proj_k)); y += p;
-    snprintf(b, sizeof b, "+%d", P.gun_count); stat_pair(a, hw, y, "Gun shots", b);
-    snprintf(b, sizeof b, "+%d", P.gun_pierce); stat_pair(c, hw, y, "Gun pierce", b); y += p;
-    snprintf(b, sizeof b, "+%d", P.chain_bonus); stat_pair(a, hw, y, "Chain jumps", b);
-    snprintf(b, sizeof b, "+%s", pct(sid() == SID_BLUEFULL ? 0.10f : 0)); stat_pair(c, hw, y, "Freeze", b);
+    p = stat_pitch(most);   // the same in all three: their rows line up
+    for (int k = 0; k < 3; k++) {
+        int x = WIDE_W - 8 - (3 - k) * PS_AW - (2 - k) * 6;
+        gfx_panel(x, PS_Y, PS_AW, PS_H);
+        gfx_text_shadow(x + PS_PAD, PS_Y + 6, k == 0 ? "Melee" : k == 1 ? "Gun" : trap ? "Trap" : "Tech", RGB(140, 160, 200));
+        stat_rows(x + PS_PAD, PS_AW - 2 * PS_PAD, p, k3[k], nk[k]);
+    }
 }
+#ifndef NXDK
+static void pause_text_check(void)   // RS_TEXTCHECK: every row with its widest value, and what the buttons can say
+{
+    static const struct { const char *n, *v; int w; } t[] = {
+        { "Max HP", "8888", PS_CW }, { "Dmg taken", "-88%", PS_CW }, { "HP regen", "8.88/s", PS_CW }, { "Pickup", "+888%", PS_CW },
+        { "Damage", "+888%", PS_AW - 2 * PS_PAD }, { "Area", "+888%", PS_AW - 2 * PS_PAD }, { "Cooldown", "-88%", PS_AW - 2 * PS_PAD },
+        { "Crit rate", "100%", PS_AW - 2 * PS_PAD }, { "Knock", "+888%", PS_AW - 2 * PS_PAD }, { "Crit dmg", "888%", PS_AW - 2 * PS_PAD },
+        { "Shot spd", "+88%", PS_AW - 2 * PS_PAD }, { "Chain jumps", "+8", PS_AW - 2 * PS_PAD } };
+    for (int i = 0; i < (int)(sizeof t / sizeof t[0]); i++) {
+        int w = gfx_ftext_width(FA_BODY, t[i].n) + 6 + gfx_ftext_width(FA_BODY, t[i].v);
+        if (w > t[i].w) printf("OVER %-14s %4d > %4d  %s %s\n", "pause-stat", w, t[i].w, t[i].n, t[i].v);
+    }
+    static const char *const bt[] = { "Resume", "Recipes", "Options", "Quit run", "End run", "Sure?" };
+    for (int i = 0; i < 6; i++) if (gfx_text_width(bt[i]) > PB_W - 20) printf("OVER %-14s %4d > %4d  %s\n", "pause-button", gfx_text_width(bt[i]), PB_W - 20, bt[i]);
+}
+#endif
 
 // ---- pause menu Equipment window (0.8.3): three columns you can move through, the highlighted item described in
 // the Info window beside it. Column 0 = weapon slots, 1 = armor / barrier worn, 2 = units held. Entry ids:
@@ -9187,32 +9256,28 @@ static void draw_overlays(void)
             return;
         }
 
-        // buttons
+        // buttons: a slim column in the middle, as tall as the stat windows beside it. Recipes is red when a red box could make one
         static const char *lbl[4] = { "Resume", "Recipes", "Options", "Quit run" };
         for (int i = 0; i < 4; i++) {
-            int x = 176, y = 86 + i * 40, w = 288, h = 34, sel = i == s_pause_sel;   // 0.8.3: 40 px apart (room for the Equipment window)   // 0.7.92: 12 px narrower so the stat panels fit their text
+            int w = PB_W, h = 34, x = (SCREEN_W - w) / 2, y = PS_Y + i * 42, sel = i == s_pause_sel;
             gfx_panel(x, y, w, h);
             ui_hot(x, y, w, h, i);
-            if (sel) gfx_cursor(x + 10, y + 4, w - 20, h - 8, s_state_t);
-            u32 tc = sel ? RGB(255, 255, 255) : RGB(170, 180, 200);
-            if (i == 3 && s_quit_confirm) {
-                snprintf(buf, sizeof buf, "Quit? Press %s again", key_name('A') ? "Space" : "A");
-                gfx_text_shadow(x + 16, y + 9, buf, RGB(255, 120, 100)); continue;
-            }
-            gfx_text_shadow(x + 16, y + 9, i == 3 && s_boss_beaten ? "End run (cleared)" : lbl[i], i == 3 ? (sel ? RGB(255, 150, 130) : RGB(200, 130, 120)) : tc);
-            if (i == 2) gfx_text_shadow(x + w - 16 - gfx_text_width(opt_on(OPT_AUTOPB) ? "PB auto: ON" : "PB auto: OFF"), y + 9,
-                                        opt_on(OPT_AUTOPB) ? "PB auto: ON" : "PB auto: OFF", RGB(130, 150, 190));
-            if (i == 1 && (evo_count_ready() > 0)) gfx_text_shadow(x + w - 16 - gfx_text_width("READY!"), y + 9, "READY!", COL_TIER_RED);
+            if (sel) gfx_cursor(x + 6, y + 4, w - 12, h - 8, s_state_t);
+            const char *t = i == 3 && s_quit_confirm ? "Sure?" : i == 3 && s_boss_beaten ? "End run" : lbl[i];
+            u32 tc = i == 3 ? (s_quit_confirm ? RGB(255, 120, 100) : sel ? RGB(255, 150, 130) : RGB(200, 130, 120)) :
+                     i == 1 && evo_count_ready() > 0 ? COL_TIER_RED : sel ? RGB(255, 255, 255) : RGB(170, 180, 200);
+            gfx_text_shadow(x + (w - gfx_text_width(t)) / 2, y + 9, t, tc);
         }
         // stat sheet beside the buttons, on the full 16:9 width: you on the left, your attacks per kind on the right
         gfx_ui(2);
         pause_stats();
         // Equipment (full 16:9 width, so the longest names fit unsqueezed beside their icons): weapons | armor + barrier |
         // units, each row an icon cell (level pips on it, as on the HUD) + the name, selectable; Info (right): what the
-        // highlighted item does at its level / form. The armor stat itself is on the Defence panel above.
+        // highlighted item does at its level / form. The columns leave room for the cursor's arrow (it reaches 13 px to the left of the
+        // icon) after the longest name of the column before; RS_TEXTCHECK measures them all
         gfx_ui(2);
-        {   int ex = 8, ey = 252, ew = 640, eh = 196, ix = ex + ew + 6, iw = WIDE_W - 8 - ix;
-            static const int cx[EQ_COLS] = { 22, 222, 436 }, cw[EQ_COLS] = { 190, 204, 200 };
+        {   int ex = 8, ey = 252, ew = 644, eh = 196, ix = ex + ew + 6, iw = WIDE_W - 8 - ix;
+            static const int cx[EQ_COLS] = { 25, 227, 447 }, cw[EQ_COLS] = { 186, 204, 196 };
             gfx_window(ex, ey, ew, eh, "Equipment");
             gfx_text_shadow(cx[0], ey + 27, "Weapons", RGB(140, 160, 200));
             gfx_text_shadow(cx[1], ey + 27, "Armor / Barrier", RGB(140, 160, 200));
@@ -9223,9 +9288,9 @@ static void draw_overlays(void)
                 int n = eq_list(col, el);
                 if (!n) gfx_text(cx[col], ey + 52, col == 0 ? "none" : col == 1 ? "(none worn)" : "none yet", RGB(90, 100, 120));
                 for (int r = 0; r < n; r++) {
-                    int y = ey + 46 + r * 25, on = s_pause_sel == 4 && col == s_eq_col && r == s_eq_row;
-                    ui_hot(cx[col] - 8, y, cw[col] + 8, 25, 20 + col * 32 + r);
-                    if (on) { gfx_cursor(cx[col] - 6, y, cw[col] + 4, 24, s_state_t); sel_kind = col; sel_id = el[r]; }
+                    int y = ey + 46 + r * 24, on = s_pause_sel == 4 && col == s_eq_col && r == s_eq_row;
+                    ui_hot(cx[col] - 8, y, cw[col] + 8, 24, 20 + col * 32 + r);
+                    if (on) { gfx_cursor(cx[col] - 4, y, cw[col] + 4, 24, s_state_t); sel_kind = col; sel_id = el[r]; }
                     u32 tc; int ic, lv, lvmax, red, cwid = col < 2 ? 30 : 24;
                     if (col < 2) {
                         const Slot *sl = col == 0 ? &P.slots[el[r]] : &P.gear[el[r]];
@@ -9243,7 +9308,7 @@ static void draw_overlays(void)
                     gfx_frame(bx, by, cwid, 23, tc);
                     if (ic >= 0) gfx_icon(ic, bx + cwid / 2, by + 10, 256);
                     for (int k = 0; k < lv; k++) gfx_rect(bx + 2 + k * 3, by + 19, 2, 2, red ? COL_TIER_RED : lv >= lvmax ? RGB(255, 220, 90) : RGB(170, 220, 255));
-                    gfx_text_fit(bx + cwid + 6, y + 6, buf, tc, cw[col] - cwid - 6);
+                    gfx_text_fit(bx + cwid + 5, y + 6, buf, tc, cw[col] - cwid - 5);
                 }
             }
             // Info

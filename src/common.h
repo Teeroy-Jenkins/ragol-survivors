@@ -767,8 +767,6 @@ void save_keep_volume(void);              // audio -> g_save.volume
 // ------------------------------------------------------------------ game.c
 typedef struct { int cls, secid, area, diff; } RunConfig;
 void game_start(const RunConfig *cfg);
-typedef struct { float maxhp, dmg[3], area[3], cd[3]; } ClassStats;   // [0] melee, [1] guns, [2] techniques (androids: traps); 1 = plain
-void class_stats(int cls, ClassStats *out);   // a class at the start of a run: with its materials and the equipped MAG, before the Section ID
 // returns 0 while running, 1 when the run is over (results ready)
 int game_update(const Input *in, float dt);
 int game_world_live(void);   // 1 = a run is playing (not level-up / red box / pause / dead / clear): the detail governor counts it

@@ -1,8 +1,8 @@
 RAGOL SURVIVORS - PATCH NOTES
 
 
-Version 1.0.6 (2026-12-29) - Area, monomates and stats
-======================================================
+Version 1.0.6 (2026-12-30) - Area, monomates and pause menu
+===========================================================
 
 Area
 - TP unit: +3.75% technique area per level (was +5%).
@@ -25,13 +25,16 @@ Monomates
 - They drop more often on higher difficulties: x1.3 on Hard, x1.6 on Very
   Hard, x2 on Ultimate.
 
-Stats
-- Pause menu: damage, area, cooldown, crit chance and knockback for melee,
-  guns and techniques (androids: traps), and everything else that counts in
-  a run. Cooldown always read 100% before, and area and damage left out
-  some of your bonuses.
-- Class select: damage, area and cooldown for melee, guns and techniques or
-  traps instead of ATP and MST, with your materials and MAG.
+Pause menu
+- New top half. Slim buttons in the middle. Your character on the left, with
+  its picture, class and Section ID bonus, and only the stats that differ from
+  normal. On the right a window each for melee, guns and techniques (androids:
+  traps).
+- Stats are shown as bonuses, so +39% damage instead of 139%.
+- Cooldown always read 100% before, and area and damage left out some of your
+  bonuses.
+- Recipes turns red when one is ready. Auto cast Photon Blast is in Options.
+- The selection arrow no longer covers the end of long item names.
 
 Balance
 - Ultimate: bosses deal 20% more damage; enemies give 17% less EXP and
