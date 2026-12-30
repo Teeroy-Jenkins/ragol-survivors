@@ -56,7 +56,7 @@ On the PC test build: arrows/WASD move, Space = Photon Blast, Enter = confirm, E
 Stats are relative (100 = average), tuned 2026-12-05 so the autoplay bot clears Normal Forest ~50% with every class
 (`tools/winrate.sh 24 401 22`: 140/288, each class 42-58%). PSO rules kept: **androids (CAST/CASEAL) can't use
 techniques but get traps**; Forces get the strongest techniques; newmans have more TP (= tech power).
-**Class roles** (PSO's three classes): Hunters get +15% melee weapon area, Rangers' guns fire 15% faster,
+**Class roles** (PSO's three classes): Hunters get +20% melee weapon area, Rangers' guns fire 15% faster,
 Forces deal +15% with techniques (`role_bonus` / `role_kind` in data.c, area and cooldown in recompute()); level-up offers lean toward the role's own kind.
 Every class starts with a different item and holds a different weapon model in its sprite (Forces hold a
 wand / rod / cane / Psycho Wand for their starting technique).
@@ -75,7 +75,7 @@ Stats live in `g_classes` (data.c). Each class has one signature mechanic (rewor
 | RAcaseal | Mechgun | Gambler | +10% luck, +1 Reroll and +1 Banish per run |
 | FOmar | Foie | Overload | every 10th technique cast (not Resta) fires twice |
 | FOmarl | Barta | Shifta / Deband | Resta heals +20% and gives 3 s of +10% damage dealt, -10% taken |
-| FOnewm | Zonde | Elemental Flow | each element (fire / ice / lightning / light / dark) a technique hits with: +2% technique area for 1 s (max +10%) |
+| FOnewm | Zonde | Elemental Flow | each element (fire / ice / lightning / light / dark) a technique hits with: +4% technique area for 1 s (max +20%) |
 | FOnewearl | Gifoie | Glass Cannon | techniques +15%; max HP 72 (lowest of all) |
 
 ## Weapons, techniques, traps (each Lv1–8)
@@ -330,7 +330,7 @@ what they spent on materials when first loaded.
 | Material | Effect per use | Unlocks (per run) | Max |
 |---|---|---|---|
 | HP Material | +5 max HP | | 10 |
-| TP Material | +3% area | | 10 |
+| TP Material | +2% area | | 10 |
 | Power Material | +3% damage (base 99 Meseta) | | 10 |
 | Mind Material | +3% technique damage | | 10 |
 | Defense Material | -1.5% damage taken | | 10 |

@@ -14,38 +14,38 @@ const ClassDef g_classes[NUM_CLASSES] = {
     { "RAcaseal",  "Ranger / Android", 'F',  95, 130, 0, 100, I_MECHGUN,   1, PASS_GAMBLER,    "+10% luck, +1 Reroll and",       RGB(240, 170, 60),  "Gambler",        "+1 Banish every run" },
     { "FOmar",     "Force / Human",     'K', 100,  90, 128, 100, I_FOIE,    0, PASS_OVERLOAD,   "Every 10th technique cast",      RGB(160, 80, 200),  "Overload",       "fires twice (not Resta/Grants)" },
     { "FOmarl",    "Force / Human",   'G', 100,  80, 130, 105, I_BARTA,   0, PASS_SHIFTA,     "Resta heals +20% and gives", RGB(120, 200, 240), "Shifta / Deband", "+10% dmg, -10% taken for 3 s" },
-    { "FOnewm",    "Force / Newman",    'H', 92,  88, 130, 105, I_ZONDE,   0, PASS_FLOW,       "Each tech element you hit with:", RGB(250, 220, 90),  "Elemental Flow", "+2% tech area for 1 s (max +10%)" },
+    { "FOnewm",    "Force / Newman",    'H', 92,  88, 130, 105, I_ZONDE,   0, PASS_FLOW,       "Each tech element you hit with:", RGB(250, 220, 90),  "Elemental Flow", "+4% tech area for 1 s (max +20%)" },
     // glass cannon (user 2026-12-10c): techniques +15%, max HP 85 -> 72 (-15%, shown in the HP bar)
     { "FOnewearl", "Force / Newman",  'I',  65,  76, 132, 108, I_GIFOIE,  0, PASS_GLASS,      "Techniques +15%, but the", RGB(250, 130, 170), "Glass Cannon",  "lowest max HP of any class" },
 };
 
 const ItemDef g_items[NUM_ITEMS] = {
     // name          desc                                   evo                    kind      dmg  cd    area  speed dur  cnt prc  evo unit
-    { "Saber",       "Arc slash at the nearest enemy",           "DB's Saber",          K_WEAPON, 25, 1.00f, 95,  0,   0.18f, 1, 99, U_POWER, RGB(120, 220, 255), "Slashes all the way around you" },
-    { "Sword",       "Slow, huge cleave",                   "Flowen's Sword",      K_WEAPON, 36, 1.80f, 145, 0,   0.25f, 1, 99, U_BATTLE, RGB(255, 240, 160), "Each cleave also fires 3 crescents of light" },
-    { "Dagger",      "Fast stabs at the nearest enemies",   "Ripper",              K_WEAPON, 15, 0.45f, 70,  0,   0.12f, 2, 99, U_LEGS,  RGB(200, 255, 200), "+2 stabs; some stabs always crit" },
-    { "Partisan",    "Long piercing thrust",                "Gae Bolg",            K_WEAPON, 90 , 1.30f, 150, 0,   0.20f, 1, 99, U_POWER, RGB(180, 200, 255), "Thrusts in 3 directions at once" },
-    { "Slicer",      "Boomerang disc, pierces",             "Slicer of Assassin",  K_WEAPON, 21, 1.60f, 12,  420, 1.80f, 1, 99, U_LUCK,  RGB(140, 255, 220), "+2 discs; some discs always crit" },
+    { "Saber",       "Arc slash at the nearest enemy",           "DB's Saber",          K_WEAPON, 25, 1.00f, 90,  0,   0.18f, 1, 99, U_POWER, RGB(120, 220, 255), "Slashes all the way around you" },
+    { "Sword",       "Slow, huge cleave",                   "Flowen's Sword",      K_WEAPON, 36, 1.80f, 130, 0,   0.25f, 1, 99, U_BATTLE, RGB(255, 240, 160), "Each cleave also fires 3 crescents of light" },
+    { "Dagger",      "Fast stabs at the nearest enemies",   "Ripper",              K_WEAPON, 15, 0.45f, 67,  0,   0.12f, 2, 99, U_LEGS,  RGB(200, 255, 200), "+2 stabs; some stabs always crit" },
+    { "Partisan",    "Long piercing thrust",                "Gae Bolg",            K_WEAPON, 90 , 1.30f, 143, 0,   0.20f, 1, 99, U_POWER, RGB(180, 200, 255), "Thrusts in 3 directions at once" },
+    { "Slicer",      "Boomerang disc, pierces",             "Slicer of Assassin",  K_WEAPON, 21, 1.60f, 11.4f,  420, 1.80f, 1, 99, U_LUCK,  RGB(140, 255, 220), "+2 discs; some discs always crit" },
     { "Handgun",     "Shoots the nearest enemy",            "Varista",             K_GUN, 38 , 0.72f, 3,   680, 1.20f, 1, 7,  U_ARMS,  RGB(255, 255, 140), "+1 shot, +1 pierce" },   // was 18 dmg / 0.56 s, +1 shot per 3 lv, evo +2: Varista out-damaged everything 2-3x (user 2026-12-05)
-    { "Rifle",       "Long piercing shot",   "Frozen Shooter",      K_GUN, 52 , 1.40f, 540, 0,   0.15f, 1, 99, U_MAG,   RGB(255, 200, 120), "Shots can freeze (35%)" },
+    { "Rifle",       "Long piercing shot",   "Frozen Shooter",      K_GUN, 52 , 1.40f, 513, 0,   0.15f, 1, 99, U_MAG,   RGB(255, 200, 120), "Shots can freeze (35%)" },
     { "Mechgun",     "3-round bursts",                      "Yasminkov 9000M",     K_GUN, 19,  0.90f, 4,   720, 1.00f, 3, 1,  U_POWER, RGB(255, 230, 100), "+2 rounds per burst" },
     { "Shot",        "Shotgun spread at the nearest enemy",       "Spread Needle",       K_GUN, 16.1 , 1.15f, 5, 620, 0.75f, 5, 1,  U_LUCK,  RGB(255, 180, 80), "+3 pellets, +2 pierce, +25% range, wider fan" },
-    { "Foie",        "Fireball volley at the nearest foe",         "Foie Lv.30",          K_TECH, 38.0, 1.20f, 40,  300, 2.00f, 1, 1,  U_MIND,  RGB(255, 120, 40), "Fires a second volley" },
+    { "Foie",        "Fireball volley at the nearest foe",         "Foie Lv.30",          K_TECH, 38.0, 1.20f, 38,  300, 2.00f, 1, 1,  U_MIND,  RGB(255, 120, 40), "Fires a second volley" },
     // Gifoie (draft 2): spirals wind out from you; area = how far + how long; lifetime > cooldown, so layers overlap
-    { "Gifoie",      "Fire spirals winding out from you",   "Gifoie Lv.30",        K_TECH, 20, 3.00f, 170, 1.6f,4.50f, 2, 99, U_TP,    RGB(255, 90, 30), "+2 spiral arms" },
-    { "Rafoie",      "Big explosions on random enemies",    "Rafoie Lv.30",        K_TECH, 52, 1.95f, 70,  0,   0.40f, 1, 99, U_MIND,  RGB(255, 60, 20), "+1 explosion" },
-    { "Barta",       "Ice line at the nearest, can freeze", "Barta Lv.30",         K_TECH, 56, 1.50f, 240, 0,   0.30f, 1, 99, U_TP,    RGB(150, 220, 255), "Freeze chance 50%" },
-    { "Rabarta",     "Ice nova around you, can freeze",     "Rabarta Lv.30",       K_TECH, 48, 3.20f, 130, 260, 0.60f, 1, 99, U_MIND,  RGB(170, 230, 255), "Freeze chance 60%" },
-    { "Zonde",       "Lightning on the nearest enemies",    "Zonde Lv.30",         K_TECH, 30, 1.60f, 36,  0,   0.25f, 2, 99, U_TECHNIQUE, RGB(255, 255, 120), "+2 strikes" },
-    { "Gizonde",     "Chain lightning",                     "Gizonde Lv.30",       K_TECH, 30, 2.00f, 130, 0,   0.25f, 6, 99, U_TECHNIQUE, RGB(230, 230, 90), "+4 chain jumps" },
-    { "Grants",      "Holy pillar on the toughest enemy",   "Grants Lv.30",        K_TECH, 165, 2.25f, 50,  0,   0.50f, 1, 99, U_MIND,  RGB(255, 255, 230), "Bigger pillar (+30% area)" },
+    { "Gifoie",      "Fire spirals winding out from you",   "Gifoie Lv.30",        K_TECH, 20, 3.00f, 153, 1.6f,4.50f, 2, 99, U_TP,    RGB(255, 90, 30), "+2 spiral arms" },
+    { "Rafoie",      "Big explosions on random enemies",    "Rafoie Lv.30",        K_TECH, 52, 1.95f, 63,  0,   0.40f, 1, 99, U_MIND,  RGB(255, 60, 20), "+1 explosion" },
+    { "Barta",       "Ice line at the nearest, can freeze", "Barta Lv.30",         K_TECH, 56, 1.50f, 216, 0,   0.30f, 1, 99, U_TP,    RGB(150, 220, 255), "Freeze chance 50%" },
+    { "Rabarta",     "Ice nova around you, can freeze",     "Rabarta Lv.30",       K_TECH, 48, 3.20f, 117, 260, 0.60f, 1, 99, U_MIND,  RGB(170, 230, 255), "Freeze chance 60%" },
+    { "Zonde",       "Lightning on the nearest enemies",    "Zonde Lv.30",         K_TECH, 30, 1.60f, 34,  0,   0.25f, 2, 99, U_TECHNIQUE, RGB(255, 255, 120), "+2 strikes" },
+    { "Gizonde",     "Chain lightning",                     "Gizonde Lv.30",       K_TECH, 30, 2.00f, 124, 0,   0.25f, 6, 99, U_TECHNIQUE, RGB(230, 230, 90), "+4 chain jumps" },
+    { "Grants",      "Holy pillar on the toughest enemy",   "Grants Lv.30",        K_TECH, 165, 2.25f, 47.5f,  0,   0.50f, 1, 99, U_MIND,  RGB(255, 255, 230), "Bigger pillar (+30% area)" },
     { "Megid",       "Dark bolts, may curse (+10% HP)",        "Megid Lv.30",         K_TECH, 60, 2.20f, 14,  260, 2.00f, 2, 10,  U_LUCK,  RGB(160, 60, 200), "+1 bolt, +2 pierce, +7% curse" },
     // Resta: part of the overheal becomes a shield, 10% (Lv1) .. 50% (Lv.30 / Snow Queen) of max HP at most
     { "Resta",       "Heals you; overheal becomes a shield", "Resta Lv.30",        K_TECH,   6,  7.80f, 90,  0,   0.60f, 1, 0,  U_HP,    RGB(120, 255, 160), "Heals 60% more, full shield" },
     // traps (androids only) are strong to make up for having no techniques; color = the trap's glowing core
-    { "Damage Trap", "Floating mine, big explosion",        "Damage Trap+",        K_TRAP, 18, 2.10f, 88,  0,   2.5f, 1, 99, U_POWER, RGB(255, 70, 50),   "+1 mine per throw, bigger blast" },
-    { "Freeze Trap", "Freezes everything around it (1.2s)",  "Freeze Trap+",        K_TRAP, 10, 3.20f, 112, 0,   2.5f, 1, 99, U_TECHNIQUE, RGB(90, 170, 255),  "+1 mine per throw" },
-    { "Confuse Trap","Enemies wander, take +10% damage",    "Confuse Trap+",       K_TRAP, 12, 4.40f, 122, 0,   2.5f, 1, 99, U_LUCK,  RGB(255, 220, 60),  "+1 mine per throw, confusion lasts 5.5 s" },
+    { "Damage Trap", "Floating mine, big explosion",        "Damage Trap+",        K_TRAP, 18, 2.10f, 84,  0,   2.5f, 1, 99, U_POWER, RGB(255, 70, 50),   "+1 mine per throw, bigger blast" },
+    { "Freeze Trap", "Freezes everything around it (1.2s)",  "Freeze Trap+",        K_TRAP, 10, 3.20f, 106, 0,   2.5f, 1, 99, U_TECHNIQUE, RGB(90, 170, 255),  "+1 mine per throw" },
+    { "Confuse Trap","Enemies wander, take +10% damage",    "Confuse Trap+",       K_TRAP, 12, 4.40f, 116, 0,   2.5f, 1, 99, U_LUCK,  RGB(255, 220, 60),  "+1 mine per throw, confusion lasts 5.5 s" },
     // armors (one per run, Lv1-8): passives only, no on-hit effects (draft 2). armor (DFP) = dfp + 0.5 per level
     { "Shock Frame",  "Lightning techs chain to +1 foe",      "Electro Frame",       K_ARMOR,  0,  0,     0,   0,   0,    1, 0,  U_TECHNIQUE, RGB(255, 240, 110), "Lightning chains to +1 more foe", 1.0f },
     { "Psy Armor",    "+12.5% knockback per level",    "Spirit Garment",      K_ARMOR,  0,  0,     0,   0,   0,    1, 0,  U_MAG,   RGB(200, 150, 255), "Max knockback kept; a PB heals 25%", 1.0f },
@@ -57,32 +57,32 @@ const ItemDef g_items[NUM_ITEMS] = {
     { "Freeze Barrier","Freezing pulse around you every 7 s", "Standstill Shield",   K_BARRIER,6,  7.00f, 110, 0,   1.6f, 1, 0,  U_TECHNIQUE, RGB(120, 210, 255), "Pulse every 5 s, 25% bigger", 0.5f },
     { "Regenerate Gear","Regenerates 0.12 HP/s per level", "Safety Heart",       K_BARRIER,0,  0,     0,   0,   0,    1, 0,  U_HP,    RGB(120, 255, 170), "Regen x2, x3 below 30% HP", 0.5f },
     // combo rares: made from two evolved items by a red box (g_combos); already rare (evo_name = name), never offered
-    { "Lavis Cannon", "Slashes all around + photon cannon",   "Lavis Cannon",        K_WEAPON, 30.5, 0.95f, 115, 470, 0.2f, 1, 99, -1, RGB(255, 120, 110), "Saber + Rifle" },
-    { "Blade Dance",  "A storm of stabs and discs",           "Blade Dance",         K_WEAPON, 13.3, 0.42f, 80,  900, 1.6f, 5, 99, -1, RGB(200, 255, 220), "Dagger + Slicer" },
-    { "Vjaya",        "Huge cleave + a fan of 5 thrusts",     "Vjaya",               K_WEAPON, 53.1, 1.30f, 175, 0,   0.25f,5, 99, -1, RGB(200, 210, 255), "Sword + Partisan" },
+    { "Lavis Cannon", "Slashes all around + photon cannon",   "Lavis Cannon",        K_WEAPON, 30.5, 0.95f, 104, 470, 0.2f, 1, 99, -1, RGB(255, 120, 110), "Saber + Rifle" },
+    { "Blade Dance",  "A storm of stabs and discs",           "Blade Dance",         K_WEAPON, 13.3, 0.42f, 72,  900, 1.6f, 5, 99, -1, RGB(200, 255, 220), "Dagger + Slicer" },
+    { "Vjaya",        "Huge cleave + a fan of 5 thrusts",     "Vjaya",               K_WEAPON, 53.1, 1.30f, 158, 0,   0.25f,5, 99, -1, RGB(200, 210, 255), "Sword + Partisan" },
     { "H&S25 Justice","Bursts of 8 rounds at many targets",   "H&S25 Justice",       K_GUN, 31.2, 0.80f, 5,   560, 1.0f, 8, 8,  -1, RGB(255, 240, 150), "Handgun + Mechgun" },
-    { "Baranz Launcher","Spread of exploding shells",         "Baranz Launcher",     K_GUN, 18.3 , 1.00f, 46,  440, 0.95f,8, 2,  -1, RGB(255, 160, 70),  "Shot + Bazooka" },   // was "Crush Bullet" (2026-12-10b: PSO's Baranz Launcher is the exploding-shot one)
-    { "Psycho Wand",  "Fireballs that burst like Rafoie", "Psycho Wand",         K_TECH, 21.0, 1.10f, 82,  320, 2.0f, 3, 1,  -1, RGB(255, 110, 40),  "Foie + Rafoie" },
-    { "Ice Staff: Dagon","Ice lines 4 ways + a cold cone",     "Ice Staff: Dagon",     K_TECH, 56.8, 1.40f, 260, 0,   0.6f, 4, 99, -1, RGB(160, 225, 255), "Barta + Gibarta" },
-    { "Storm Wand: Indra","Strikes that chain to 4 more foes", "Storm Wand: Indra",    K_TECH, 55  , 1.20f, 150, 0,   0.25f,5, 99, -1, RGB(255, 250, 130), "Zonde + Gizonde" },
-    { "Soul Banish",  "Holy pillars + dark bolts, may curse",  "Soul Banish",         K_TECH, 140.3 , 2.20f, 60,  280, 2.0f, 3, 6,  -1, RGB(210, 120, 255), "Grants + Megid" },
-    { "Frost Chaos Mine","Mines that freeze AND confuse",     "Frost Chaos Mine",    K_TRAP, 28.2, 2.60f, 125, 0,   2.5f, 3, 99, -1, RGB(170, 140, 255), "Freeze Trap + Confuse Trap" },
+    { "Baranz Launcher","Spread of exploding shells",         "Baranz Launcher",     K_GUN, 18.3 , 1.00f, 41,  440, 0.95f,8, 2,  -1, RGB(255, 160, 70),  "Shot + Bazooka" },   // was "Crush Bullet" (2026-12-10b: PSO's Baranz Launcher is the exploding-shot one)
+    { "Psycho Wand",  "Fireballs that burst like Rafoie", "Psycho Wand",         K_TECH, 21.0, 1.10f, 74,  320, 2.0f, 3, 1,  -1, RGB(255, 110, 40),  "Foie + Rafoie" },
+    { "Ice Staff: Dagon","Ice lines 4 ways + a cold cone",     "Ice Staff: Dagon",     K_TECH, 56.8, 1.40f, 234, 0,   0.6f, 4, 99, -1, RGB(160, 225, 255), "Barta + Gibarta" },
+    { "Storm Wand: Indra","Strikes that chain to 4 more foes", "Storm Wand: Indra",    K_TECH, 55  , 1.20f, 135, 0,   0.25f,5, 99, -1, RGB(255, 250, 130), "Zonde + Gizonde" },
+    { "Soul Banish",  "Holy pillars + dark bolts, may curse",  "Soul Banish",         K_TECH, 140.3 , 2.20f, 54,  280, 2.0f, 3, 6,  -1, RGB(210, 120, 255), "Grants + Megid" },
+    { "Frost Chaos Mine","Mines that freeze AND confuse",     "Frost Chaos Mine",    K_TRAP, 28.2, 2.60f, 113, 0,   2.5f, 3, 99, -1, RGB(170, 140, 255), "Freeze Trap + Confuse Trap" },
     // ---- item overhaul 2026-12-10 (draft 2). Numbers sit next to their nearest existing item.
-    { "Katana",       "A crescent wave toward the nearest foe", "Agito",        K_WEAPON, 34.9, 1.40f, 266, 0,   0.20f, 1, 99, U_BATTLE, RGB(200, 230, 255), "Wider, longer wave" },
-    { "Twin Swords",   "Two slashes at the 2 nearest foes",    "Asuka",               K_WEAPON, 33  , 0.80f, 80,  0,   0.14f, 2, 99, U_LEGS,  RGB(255, 200, 230), "4 slashes, at the 4 nearest" },
-    { "Bazooka",      "One big shell at the densest crowd",   "Ano Bazooka",          K_GUN, 62, 1.90f, 90,  300, 0,     1, 99, U_ARMS,  RGB(255, 150, 90),  "Bigger blast + a burning patch" },
-    { "Gibarta",      "Cone of cold, high freeze chance",     "Gibarta Lv.30",       K_TECH, 76, 1.50f, 150, 0,   0.30f, 1, 99, U_TECHNIQUE, RGB(180, 235, 255), "Wider cone; frozen kills freeze the closest foe" },
+    { "Katana",       "A crescent wave toward the nearest foe", "Agito",        K_WEAPON, 34.9, 1.40f, 240, 0,   0.20f, 1, 99, U_BATTLE, RGB(200, 230, 255), "Wider, longer wave" },
+    { "Twin Swords",   "Two slashes at the 2 nearest foes",    "Asuka",               K_WEAPON, 33  , 0.80f, 76,  0,   0.14f, 2, 99, U_LEGS,  RGB(255, 200, 230), "4 slashes, at the 4 nearest" },
+    { "Bazooka",      "One big shell at the densest crowd",   "Ano Bazooka",          K_GUN, 62, 1.90f, 81,  300, 0,     1, 99, U_ARMS,  RGB(255, 150, 90),  "Bigger blast + a burning patch" },
+    { "Gibarta",      "Cone of cold, high freeze chance",     "Gibarta Lv.30",       K_TECH, 76, 1.50f, 135, 0,   0.30f, 1, 99, U_TECHNIQUE, RGB(180, 235, 255), "Wider cone; frozen kills freeze the closest foe" },
     { "Giga Frame","+4% shot speed and range per level",   "Ranger Field",        K_ARMOR,  0,  0,     0,   0,   0,    1, 0,  U_ARMS,  RGB(170, 200, 140), "+5% shot speed and range per level", 0.8f },
-    { "Grand Armor","+3% melee area per level",              "Black Hound Cuirass", K_ARMOR,  0,  0,     0,   0,   0,    1, 0,  U_BATTLE, RGB(230, 120, 120), "+3.75% melee area per level, knockback x1.5", 0.8f },
+    { "Grand Armor","+2.25% melee area per level",              "Black Hound Cuirass", K_ARMOR,  0,  0,     0,   0,   0,    1, 0,  U_BATTLE, RGB(230, 120, 120), "+2.8% melee area per level, knockback x1.5", 0.8f },
     { "Sacred Cloth", "Kills give you a shield",              "Morning Prayer",      K_ARMOR,  0,  0,     0,   0,   0,    1, 0,  U_TECHNIQUE,  RGB(240, 240, 255), "Twice the shield, up to 50% of max HP", 0.8f },
     { "Dragon Frame", "+6% crit damage per level",             "Flame Garment",            K_ARMOR,  0,  0,     0,   0,   0,    1, 0,  U_LUCK,  RGB(220, 50, 60),   "+7.5% crit damage per level", 0.8f },
     { "Plasma Barrier","Deletes an enemy shot every few s",    "Yata Mirror",         K_BARRIER,20, 8.00f, 0,   0,   0,    1, 0,  U_LUCK,  RGB(150, 120, 255), "Faster; the shot flies back at a foe", 0.5f },
     { "Hard Shield",  "Foes near you move slower",            "Shield of Delsaber",  K_BARRIER,0,  0,     110, 0,   0,    1, 0,  U_ARMS,  RGB(170, 190, 210), "Bigger aura, stronger slow", 0.5f },
-    { "Sange & Yasha","Katana waves flanked by twin slashes", "Sange & Yasha",       K_WEAPON, 68.5, 1.10f, 210, 0,   0.35f, 2, 99, -1, RGB(230, 210, 255), "Katana + Twin Swords" },
-    { "Final Impact", "Rifle line + a wide beam both ways",   "Final Impact",        K_GUN, 77.8   , 2.00f, 62,  580, 0.35f, 1, 99, -1, RGB(170, 235, 255), "Rifle + Launcher" },   // area = beam half-width, speed = beam length
-    { "Magical Piece","Fire spirals that throw lightning","Magical Piece", K_TECH, 55, 2.60f, 180, 1.8f,4.50f, 3, 99, -1, RGB(255, 170, 60),  "Gifoie + Gizonde" },
-    { "Snow Queen",   "Frost nova that heals and shields",    "Snow Queen",          K_TECH, 225.6 , 4.00f, 150, 0,   0.60f, 1, 99, -1, RGB(200, 245, 255), "Rabarta + Resta" },
-    { "Meteor Smash",  "Mines that call down a shell",         "Meteor Smash",         K_TRAP, 49.9, 2.60f, 110, 300, 2.5f, 2, 99, -1, RGB(255, 120, 60),  "Damage Trap + Bazooka" },
+    { "Sange & Yasha","Katana waves flanked by twin slashes", "Sange & Yasha",       K_WEAPON, 68.5, 1.10f, 189, 0,   0.35f, 2, 99, -1, RGB(230, 210, 255), "Katana + Twin Swords" },
+    { "Final Impact", "Rifle line + a wide beam both ways",   "Final Impact",        K_GUN, 77.8   , 2.00f, 56,  580, 0.35f, 1, 99, -1, RGB(170, 235, 255), "Rifle + Launcher" },   // area = beam half-width, speed = beam length
+    { "Magical Piece","Fire spirals that throw lightning","Magical Piece", K_TECH, 55, 2.60f, 162, 1.8f,4.50f, 3, 99, -1, RGB(255, 170, 60),  "Gifoie + Gizonde" },
+    { "Snow Queen",   "Frost nova that heals and shields",    "Snow Queen",          K_TECH, 200 , 4.00f, 135, 0,   0.60f, 1, 99, -1, RGB(200, 245, 255), "Rabarta + Resta" },
+    { "Meteor Smash",  "Mines that call down a shell",         "Meteor Smash",         K_TRAP, 49.9, 2.60f, 99, 300, 2.5f, 2, 99, -1, RGB(255, 120, 60),  "Damage Trap + Bazooka" },
     // gear sets: an evolved armor + an evolved barrier, both effects kept; the barrier slot is freed.
     // desc = what the two evolved parts do (user 2026-12-13), evo_desc = the parts
     { "Guard Wave",   "More knockback, PBs heal, 2 bubbles",       "Guard Wave",          K_ARMOR,  0,  0, 0, 0, 0, 1, 0, -1, RGB(190, 170, 255), "Spirit Garment + Kasami Bracer" },
@@ -93,7 +93,7 @@ const ItemDef g_items[NUM_ITEMS] = {
     { "Guardian Armor",  "Bigger melee area + knockback, slow aura",    "Guardian Armor",         K_ARMOR,  0,  0, 0, 0, 0, 1, 0, -1, RGB(220, 150, 140), "Black Hound Cuirass + Shield of Delsaber" },
     { "Holiness Armor",   "Kills give shield; strong HP regen",          "Holiness Armor",          K_ARMOR,  0,  0, 0, 0, 0, 1, 0, -1, RGB(240, 250, 230), "Morning Prayer + Safety Heart" },
     { "Ignition Cloak",  "More crit damage; 2 hit-blocking bubbles",           "Ignition Cloak",         K_ARMOR,  0,  0, 0, 0, 0, 1, 0, -1, RGB(230, 90, 110),  "Flame Garment + Kasami Bracer" },
-    { "Launcher",     "Wide piercing beam", "Phonon Maser",        K_GUN, 74.4 , 2.20f, 50,  520, 0.35f, 1, 99, U_LUCK,  RGB(150, 230, 255), "Wider (+20%) beam" },
+    { "Launcher",     "Wide piercing beam", "Phonon Maser",        K_GUN, 74.4 , 2.20f, 45,  520, 0.35f, 1, 99, U_LUCK,  RGB(150, 230, 255), "Wider (+20%) beam" },
 };
 
 // keeps (user 2026-12-12b): BOTH parts' evolution perks, toned down (game.c fire code names each source); combo damage
@@ -142,7 +142,7 @@ const UnitDef g_units[NUM_UNITS] = {
     { "Mag Booster", "+25% pickup radius, +5% PB charge", 5, { "Mag Booster", "Knight/Mag", "General/Mag", "Ogre/Mag", "God/Mag" }, REQ_ANY, "Photon Blasts pull in everything on screen", -1, -1 },
     { "Battle",      "-7% melee cooldown", 5, { "Battle", "Knight/Battle", "General/Battle", "Devil/Battle", "God/Battle" }, KB(K_WEAPON), "Melee kills cut that weapon's cooldown by 2%", -1, -1 },
     { "Technique",   "-7% tech/trap cooldown", 5, { "Technique", "Knight/Technique", "General/Technique", "Devil/Technique", "God/Technique" }, KB(K_TECH) | KB(K_TRAP), "Frozen kills burst into 8 ice shards", -1, -1 },
-    { "TP",          "+5% tech area", 5, { "TP", "Knight/TP", "General/TP", "Ogre/TP", "God/TP" }, KB(K_TECH), "Technique crits explode for 10% of the hit", -1, -1 },
+    { "TP",          "+3.75% tech area", 5, { "TP", "Knight/TP", "General/TP", "Ogre/TP", "God/TP" }, KB(K_TECH), "Technique crits explode for 10% of the hit", -1, -1 },
     // fused units (0.9.32): lead part +10%, other part in full (both at Heavenly strength, both perks), one unit slot freed
     { "V101",                 "Battle (+10%) and Power", 5, { 0 }, 0, NULL, U_BATTLE, U_POWER },
     { "Proof of Sword-Saint", "Luck (+10%) and Battle",  5, { 0 }, 0, NULL, U_LUCK, U_BATTLE },
@@ -580,7 +580,7 @@ const MatDef g_mats[NUM_MATS] = {   // save order (MAT_*); the menus use g_mat_o
     { "Defense Material", "-2.5% damage taken",    400, 10 },
     { "Evade Material",   "+2.5% dodge",           350, 10 },
     { "Luck Material",    "+2% crit and rare",     400, 10 },
-    { "TP Material",      "+4% area",              300, 10 },
+    { "TP Material",      "+2% area",              300, 10 },
 };
 const uint8_t g_mat_order[NUM_MATS] = { MAT_HP, MAT_TP, MAT_POWER, MAT_MIND, MAT_DEF, MAT_EVADE, MAT_LUCK };
 
@@ -608,13 +608,13 @@ u32 mat_cost(int mat, int have)
     return (u32)(g_mats[mat].cost * CFG_MAT_COST_MULT * powf(CFG_MAT_COST_GROWTH, (float)have) + 0.5f);
 }
 
-// role bonuses (user 2026-12-12): Hunters +15% melee area, Rangers guns fire 15% faster, Forces +15% technique damage.
+// role bonuses (user 2026-12-12): Hunters +20% melee area, Rangers guns fire 15% faster, Forces +15% technique damage.
 // Only the Force's is damage (role_bonus); the area / cooldown ones are applied in recompute() (game.c).
 float role_bonus(int cls, int kind) { return class_role(cls) == ROLE_FORCE && kind == K_TECH ? 1.15f : 1; }
 int role_kind(int cls) { static const int k[3] = { K_WEAPON, K_GUN, K_TECH }; return k[class_role(cls)]; }
 const char *role_text(int cls)
 {
-    static const char *t[3] = { "Hunter: melee weapon area +15%", "Ranger: guns fire 15% faster", "Force: techniques +15% damage" };
+    static const char *t[3] = { "Hunter: melee weapon area +20%", "Ranger: guns fire 15% faster", "Force: techniques +15% damage" };
     return t[class_role(cls)];
 }
 

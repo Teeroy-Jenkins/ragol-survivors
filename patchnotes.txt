@@ -1,6 +1,47 @@
 RAGOL SURVIVORS - PATCH NOTES
 
 
+Version 1.0.6 (2026-12-29) - Area, monomates and stats
+======================================================
+
+Area
+- TP unit: +3.75% technique area per level (was +5%).
+- Grand Armor: +2.25% melee area per level (was +3%). Black Hound Cuirass:
+  +2.8% (was +3.75%).
+- TP Material: +2% area each (was +4%).
+- Hunters: +20% melee area (was +15%).
+- FOnewm, Elemental Flow: +4% technique area per element, up to +20%
+  (was +2%, up to +10%).
+- 10% smaller: Sword, Katana, Bazooka, Launcher, Gifoie, Rafoie, Barta,
+  Gibarta, Rabarta and the fused weapons and techniques, with their
+  evolutions.
+- 5% smaller: Saber, Dagger, Partisan, Slicer, Twin Swords, Rifle, Foie,
+  Zonde, Gizonde, Grants and the traps, with their evolutions.
+- Gifoie and Magical Piece: the spirals no longer leave the screen. They go
+  at most 80% of the way to its top.
+
+Monomates
+- They restore 35% of your max HP, at least 30 (was always 30).
+- They drop more often on higher difficulties: x1.3 on Hard, x1.6 on Very
+  Hard, x2 on Ultimate.
+
+Stats
+- Pause menu: damage, area, cooldown, crit chance and knockback for melee,
+  guns and techniques (androids: traps), and everything else that counts in
+  a run. Cooldown always read 100% before, and area and damage left out
+  some of your bonuses.
+- Class select: damage, area and cooldown for melee, guns and techniques or
+  traps instead of ATP and MST, with your materials and MAG.
+
+Balance
+- Ultimate: bosses deal 20% more damage; enemies give 17% less EXP and
+  Meseta.
+- Dragon: breath +20% damage, dive +94%, touching him +11%.
+- Snow Queen: damage 226 -> 200.
+
+Your progress is kept.
+
+
 Version 1.0.5 (2026-12-29) - Balance changes
 ============================================
 

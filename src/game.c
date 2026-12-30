@@ -904,7 +904,7 @@ static void recompute(void)
     P.m_tdmg = (c->mst / 100.0f) * (1 + 0.10f * ulv(U_MIND) + CFG_MAT_MIND * m[1] + tbonus);
     P.m_cd = 1;   // (Arms used to cut every cooldown; now Arms = guns, Battle = melee, Technique = techs + traps)
     P.m_area = 1 + CFG_MAT_TP * m[6];
-    P.m_tarea = P.m_area * (1 + 0.05f * ulv(U_TP) + (sid() == SID_WHITILL ? 0.08f : 0));   // tech area: TP unit (was Mind)
+    P.m_tarea = P.m_area * (1 + CFG_TP_AREA * ulv(U_TP) + (sid() == SID_WHITILL ? 0.08f : 0));   // tech area: TP unit (was Mind)
     P.luck = 0.05f * ulv(U_LUCK) + CFG_MAT_LUCK * m[5] + (c->passive == PASS_GAMBLER ? 0.10f : 0);
     P.crit = 0.05f + P.luck + (c->passive == PASS_ASSASSIN ? 0.10f : 0);   // (Skyly's +8% is melee only: damage_enemy)
     P.pickup_r = CFG_PICKUP_RADIUS * (1 + 0.25f * ulv(U_MAG));
@@ -922,7 +922,7 @@ static void recompute(void)
         case I_BRAVEARM: P.brave = 0.03f * a->lv * (a->evo ? 1.5f : 1); if (a->evo) P.crit += 0.10f; break;
         case I_SHOCKF: P.chain_bonus = a->evo ? 2 : 1; break;
         case I_INFANTRY: P.proj_k += 0.04f * a->lv * e25; break;
-        case I_SAMURAI: melee_area *= 1 + 0.03f * a->lv * e25; if (a->evo) P.melee_knock = 1.5f; break;
+        case I_SAMURAI: melee_area *= 1 + CFG_GRAND_AREA * a->lv * e25; if (a->evo) P.melee_knock = 1.5f; break;
         case I_CRIMSON: P.crit_dmg += 0.06f * a->lv * e25; break;
         case I_REGENE: P.regen += 0.12f * a->lv * (a->evo ? 2 : 1); break;
         case I_BARRIER: P.bubble_max = a->evo ? 2 : 1; break;
@@ -949,7 +949,7 @@ static void recompute(void)
     P.cd_k[K_WEAPON] *= 1 - 0.07f * ulv(U_BATTLE);
     P.cd_k[K_TECH] *= 1 - 0.07f * ulv(U_TECHNIQUE);
     P.cd_k[K_TRAP] *= 1 - 0.07f * ulv(U_TECHNIQUE);
-    if (class_role(s_cfg.cls) == ROLE_HUNTER) P.area_k[K_WEAPON] *= 1.15f;   // role bonuses (user 2026-12-12): Hunters melee area +15% ...
+    if (class_role(s_cfg.cls) == ROLE_HUNTER) P.area_k[K_WEAPON] *= 1 + CFG_HUNTER_AREA;   // role bonuses (user 2026-12-12): Hunters melee area +20% ...
     if (class_role(s_cfg.cls) == ROLE_RANGER) P.cd_k[K_GUN] /= 1.15f;        // ... Rangers guns fire 15% faster (Forces: role_bonus, techniques +15% damage)
     if (sid() == SID_PURPLENUM) P.cd_k[K_GUN] *= 0.92f;
     if (sid() == SID_ORAN) P.cd_k[K_WEAPON] *= 0.95f;
@@ -990,6 +990,32 @@ static float shield_max(void)   // the most shield you can hold, HP
     if (c) s = MAXF(s, SHIELD_STR(c->lv, c->evo));
     if (find_slot(I_SNOWQUEEN)) s = 1;
     return s > 0 ? P.maxhp * SHIELD_CAPF(s) : 0;
+}
+// ---- the numbers of the stat screens (pause menu, class select), per item kind, as the hits use them (wdmg / warea / wcd /
+// damage_enemy). What only lasts a few seconds (Shifta, Elemental Flow, crit streaks, Photon Blasts ...) is not in them
+static float stat_dmg(int k)
+{
+    float v = P.dmg_k[k] * (s_neutral ? 1 : role_bonus(s_cfg.cls, k)) * (sid() == SID_YELLOWBOZE ? 1.03f : 1);
+    if (P.brave > 0) { const Slot *ba = gear_eff(I_BRAVEARM); if ((ba && ba->evo) || P.hp > P.maxhp * 0.5f) v *= 1 + P.brave; }
+    if (passive() == PASS_HEAVY && k == K_WEAPON && P.hp < P.maxhp * 0.35f) v *= 1.35f;
+    return v;
+}
+static float stat_crit(int k) { return MINF(1, P.crit + (sid() == SID_SKYLY && k == K_WEAPON ? 0.08f : 0)); }
+static float stat_knock(int k) { return P.knock_k * (k == K_WEAPON ? P.melee_knock : 1); }
+static int stat_kind(int col, int cls) { return col == 0 ? K_WEAPON : col == 1 ? K_GUN : g_classes[cls].android ? K_TRAP : K_TECH; }
+void class_stats(int cls, ClassStats *out)
+{
+    static Player keep; RunConfig cfg = s_cfg;   // recompute() works on P and s_cfg: borrowed, then put back
+    keep = P;
+    memset(&P, 0, sizeof P);
+    P.gear[0].id = P.gear[1].id = -1; P.level = 1;
+    P.mag = g_save.mag_eq % NUM_MAGS; P.mag_lv = mag_level(g_save.mag_exp[P.mag]);
+    mag_stats(P.mag, P.mag_lv, P.mag_st);
+    s_cfg.cls = cls; s_cfg.secid = SID_GREENILL;   // picked later: one that changes none of these
+    recompute();
+    out->maxhp = P.hp = P.maxhp;   // (full HP: no low-HP bonus)
+    for (int c = 0; c < 3; c++) { int k = stat_kind(c, cls); out->dmg[c] = stat_dmg(k); out->area[c] = P.area_k[k]; out->cd[c] = P.cd_k[k]; }
+    P = keep; s_cfg = cfg;
 }
 static float shield_add(float v)   // returns what went in: nothing while it is broken or full
 {
@@ -1684,8 +1710,12 @@ static float mono_mult(void)
     k = CLAMP(k, 0.0f, 1.0f);
     static const float cls_mult[NUM_CLASSES] = CFG_MONOMATE_CLASS_MULT;   // per-class tuning (config.h)
     float cm = (s_cfg.cls >= 0 && s_cfg.cls < NUM_CLASSES) ? cls_mult[s_cfg.cls] : 1.0f;
+    static const float diff_mult[NUM_DIFF] = CFG_MONOMATE_DIFF_MULT;      // ... and per difficulty
+    if (s_cfg.diff >= 0 && s_cfg.diff < NUM_DIFF) cm *= diff_mult[s_cfg.diff];
     return cm * (CFG_MONOMATE_FULL_HP_MULT + (CFG_MONOMATE_LOW_HP_MULT - CFG_MONOMATE_FULL_HP_MULT) * k);
 }
+// what a monomate heals: a share of max HP, but never less than CFG_MONOMATE_HEAL_MIN
+static float monomate_heal(void) { return MAXF(CFG_MONOMATE_HEAL_MIN, floorf(P.maxhp * CFG_MONOMATE_HEAL + 0.5f)); }
 // telepipe chance multiplier: 0 during the cooldown, x LATE_MULT after LATE_SECS without one, x XP_BOOST with lots of EXP out
 static float pipe_mult(void)
 {
@@ -2242,6 +2272,12 @@ static void fire_beam(int item, float ax, float ay, float len, float w, float dm
     }
 }
 
+// Gifoie, Magical Piece: how far their spirals wind out. They run on an oval round your body (SPIRAL_Q as high as wide);
+// its top stops CFG_SPIRAL_REACH of the way to the top of the screen, measured with the camera centred on you, so a boss
+// room's edges don't change it. The spiral's time goes with the reach: a longer way out takes longer
+#define SPIRAL_Q 0.8f
+static float spiral_reach(float area) { return MINF(area, (SCREEN_H / 2 + 20 - 14) * CFG_SPIRAL_REACH / SPIRAL_Q); }
+
 static void use_weapon(Slot *sl)
 {
     const ItemDef *d = &g_items[sl->id];
@@ -2336,6 +2372,7 @@ static void use_weapon(Slot *sl)
     case I_GIFOIE: {   // spirals wind out from you (draft 2): area = how far they go and how long they last; a new
         // cast starts before the last one ends, so late runs have several layers going at once
         int n = d->count + lv / 4 + (evo ? 2 : 0) + (evo > 1 ? 1 : 0);
+        area = spiral_reach(area);
         float dur = d->duration * (area / d->area), a0   /* Agni's +20% duration dropped (crowd tune 2026-12-12) */ = rng_range(0, 2 * PI_F);
         for (int k = 0; k < n; k++) {
             Shot *s = shot_add(SK_ORBIT, sl->id, P.x, P.y, dmg);
@@ -2634,6 +2671,7 @@ static void use_weapon(Slot *sl)
         break; }
     case I_MOTAV: {    // Gifoie spirals that throw lightning at foes close to them
         int n = d->count + 1;   // Fire Scepter: Agni: +1 spiral arm (not its +20% duration)
+        area = spiral_reach(area);
         float dur = d->duration * (area / d->area), a0 = rng_range(0, 2 * PI_F);
         for (int k = 0; k < n; k++) {
             Shot *s = shot_add(SK_ORBIT, I_GIFOIE, P.x, P.y, dmg);
@@ -3284,7 +3322,7 @@ static int banish_ok(int c) { return P.banishes > 0 && c < NUM_ITEMS + NUM_UNITS
 static int reroll_ok(void) { return P.rerolls > 0 && s_offer_pool > s_nchoices; }                          // there is something else to draw
 static void apply_choice(int c)
 {
-    if (c == CH_MONOMATE) { float h0 = P.hp; P.hp = MINF(P.maxhp, P.hp + CFG_MONOMATE_HEAL); heal_note(h0); }
+    if (c == CH_MONOMATE) { float h0 = P.hp; P.hp = MINF(P.maxhp, P.hp + monomate_heal()); heal_note(h0); }
     else if (c == CH_MESETA) s_meseta += MESETA_CHOICE;
     else if (c < NUM_ITEMS) give_item(c);
     else give_unit(c - NUM_ITEMS);
@@ -3676,6 +3714,10 @@ void game_start(const RunConfig *cfg)
         if (s_spr_fbox[v][f] < 0) s_spr_fbox[v][f] = s_spr_fbox[0][f];
     }
 #ifndef NXDK
+    if (getenv("RS_MONOTEST")) {    // PC test: a monomate at your feet (with RS_HP=0.1: what it heals), and the drop chance factor at full HP
+        pickup_add(PK_MONOMATE, P.x, P.y, 0);
+        printf("MONOTEST %s diff %d: x%.2f per kill at full HP, max HP %.0f, heals %.0f\n", g_classes[s_cfg.cls].name, s_cfg.diff, mono_mult(), P.maxhp, monomate_heal()); fflush(stdout);
+    }
     if (getenv("RS_BOXTEST")) {     // PC test: a tool box and a rare box next to the start
         s_box[0] = (Box){ P.x - 60, P.y - 40, 1 };
         pickup_add(PK_REDBOX, P.x + 200, P.y - 130, 0);
@@ -6168,7 +6210,7 @@ static void update_shots(float dt)
                 rad = s->len * (0.08f + 0.92f * sqrtf(pr));
                 s->ang += s->vx * dt * (1.3f - 0.5f * pr);
             } else s->ang += s->vx * dt;
-            s->x = P.x + cosf(s->ang) * rad; s->y = P.y - 14 + sinf(s->ang) * rad * 0.8f;
+            s->x = P.x + cosf(s->ang) * rad; s->y = P.y - 14 + sinf(s->ang) * rad * SPIRAL_Q;
             if (s->owner == I_MOTAV && (s->chance -= dt) <= 0) {   // Magical Piece (was Psycho Wand, Prophets of Motav): a bolt to the nearest foe close by
                 s->chance = 0.8f;
                 int t = nearest_enemy(s->x, s->y + 14, 130, NULL, 0);
@@ -6461,7 +6503,10 @@ static void pickup_collect(Pickup *p, int quiet)
         s_gem_streak += 1; s_gem_streak_t = 0.6f;
         break;
     case PK_MESETA: s_meseta += (u32)p->value; if (!quiet) audio_sfx_ex(SFX_MESETA, 120, 1, 0); break;
-    case PK_MONOMATE: s_mono_cd = CFG_MONOMATE_COOLDOWN; heal_note_pre = P.hp; P.hp = MINF(P.maxhp, P.hp + CFG_MONOMATE_HEAL); audio_sfx(SFX_HEAL); heal_note(heal_note_pre);
+    case PK_MONOMATE: s_mono_cd = CFG_MONOMATE_COOLDOWN; heal_note_pre = P.hp; P.hp = MINF(P.maxhp, P.hp + monomate_heal()); audio_sfx(SFX_HEAL); heal_note(heal_note_pre);
+#ifndef NXDK
+        if (getenv("RS_MONOTEST")) { printf("MONOTEST picked up: HP %.0f -> %.0f\n", heal_note_pre, P.hp); fflush(stdout); }
+#endif
         { const char *mg = monogrinder();   // Monogrinder: "Monomate", then "MONOGRINDER", then "<name> +1" under it
           if (mg) {
               static char mg_txt[48];   // fx_text keeps the pointer
@@ -8727,7 +8772,7 @@ static const char *upgrade_text(int it, int lv, char *buf, int n)
         case I_FREEZEB: fx = "pulse -0.2 s, +22% damage"; break;
         case I_REGENE: fx = "regen +0.12/s"; break;
         case I_INFANTRY: fx = "shot speed +4%"; break;
-        case I_SAMURAI: fx = "melee area +3%"; break;
+        case I_SAMURAI: snprintf(buf, n, "Armor +0.5, melee area +%s%%", dec_text(CFG_GRAND_AREA * 100, 2, 1)); return buf;
         case I_SACRED: snprintf(buf, n, "Armor +0.5, shield limit +%s%% HP", dec_text((SHIELD_CAPF(0.18f) - SHIELD_CAPF(0.10f)) * 100, 1, 1)); return buf;
         case I_CRIMSON: fx = "crit damage +6%"; break;
         case I_PLASMAB: fx = "recharge -0.4 s"; break;
@@ -8740,6 +8785,65 @@ static const char *upgrade_text(int it, int lv, char *buf, int n)
     else if (bump) snprintf(buf, n, "%s, damage +%d%%", bump, (int)(CFG_ITEM_LV_GROWTH * 100 + 0.5f));
     else snprintf(buf, n, "Damage +%d%%, area +7%%, cooldown -4%%", (int)(CFG_ITEM_LV_GROWTH * 100 + 0.5f));
     return buf;
+}
+
+// ---- pause menu stat sheet (1.0.6): the panels left and right of the buttons
+static void stat_val(int xr, int y, const char *s, u32 c) { gfx_ftext(FA_BODY, xr - gfx_ftext_width(FA_BODY, s), y, s, c); }
+static void stat_pair(int x, int w, int y, const char *name, const char *v)   // "name ... value" in one half of a panel
+{
+    gfx_ftext(FA_BODY, x, y, name, RGB(190, 200, 220));
+    stat_val(x + w, y, v, RGB(255, 255, 255));
+}
+static const char *pct(float v)   // 1 = "100%"
+{
+    static char b[4][12]; static int i; i = (i + 1) & 3;
+    snprintf(b[i], sizeof b[i], "%d%%", (int)(v * 100 + 0.5f));
+    return b[i];
+}
+static void pause_stats(void)
+{
+    const int y0 = 86, h = 160, w = 268, lx = 8, rx = WIDE_W - 8 - w, hw = 118, x2 = 132;   // hw: a half's width, x2: where the second starts
+    char b[24];
+    gfx_panel(lx, y0, w, h);
+    gfx_text_shadow(lx + 10, y0 + 6, "Character", RGB(140, 160, 200));
+    int y = y0 + 30, p = 18, a = lx + 10, c = lx + 8 + x2;
+    snprintf(b, sizeof b, "%d", (int)P.maxhp); stat_pair(a, hw, y, "Max HP", b);
+    stat_pair(c, hw, y, "Armor", dec_text(P.armor, 1, 1)); y += p;
+    stat_pair(a, hw, y, "Dmg taken", pct(P.dmg_taken));
+    stat_pair(c, hw, y, "Dodge", pct(MINF(1, P.dodge))); y += p;
+    snprintf(b, sizeof b, "%s/s", dec_text(P.regen, 2, 1)); stat_pair(a, hw, y, "HP regen", b);
+    snprintf(b, sizeof b, "%d", (int)(shield_max() + 0.5f)); stat_pair(c, hw, y, "Max shield", b); y += p;
+    snprintf(b, sizeof b, "%d", P.bubble_max); stat_pair(a, hw, y, "Bubbles", b);
+    stat_pair(c, hw, y, "Slow aura", pct(P.slow)); y += p;
+    stat_pair(a, hw, y, "Move speed", pct(P.speed / CFG_PLAYER_SPEED));
+    stat_pair(c, hw, y, "Pickup", pct(P.pickup_r / CFG_PICKUP_RADIUS)); y += p;
+    stat_pair(a, hw, y, "EXP gain", pct(P.exp_mult));
+    stat_pair(c, hw, y, "Meseta gain", pct(sid() == SID_YELLOWBOZE ? CFG_YELLOWBOZE_MESETA : 1)); y += p;
+    stat_pair(a, hw, y, "Luck", pct(P.luck));
+    stat_pair(c, hw, y, "PB charge", pct(P.pb_rate));
+
+    gfx_panel(rx, y0, w, h);
+    gfx_text_shadow(rx + 10, y0 + 6, "Attack", RGB(140, 160, 200));
+    static const char *const kn[3] = { "Melee", "Gun", "Tech" }, *const rn[5] = { "Damage", "Area", "Cooldown", "Crit chance", "Knockback" };
+    const int cx[3] = { rx + 158, rx + 208, rx + 258 };   // the columns' right edges
+    y = y0 + 9; p = 14;
+    for (int k = 0; k < 3; k++) stat_val(cx[k], y, k == 2 && g_classes[s_cfg.cls].android ? "Trap" : kn[k], RGB(140, 160, 200));
+    y = y0 + 28;
+    for (int r = 0; r < 5; r++, y += p) {
+        gfx_ftext(FA_BODY, rx + 10, y, rn[r], RGB(190, 200, 220));
+        for (int k = 0; k < 3; k++) {
+            int kd = stat_kind(k, s_cfg.cls);
+            stat_val(cx[k], y, pct(r == 0 ? stat_dmg(kd) : r == 1 ? P.area_k[kd] : r == 2 ? P.cd_k[kd] : r == 3 ? stat_crit(kd) : stat_knock(kd)), RGB(255, 255, 255));
+        }
+    }
+    y += 4; a = rx + 10; c = rx + 8 + x2;
+    gfx_line(rx + 10, y - 2, rx + w - 10, y - 2, RGB(45, 75, 120));
+    stat_pair(a, hw, y, "Crit damage", pct(P.crit_dmg));
+    stat_pair(c, hw, y, "Shot speed", pct(P.proj_k)); y += p;
+    snprintf(b, sizeof b, "+%d", P.gun_count); stat_pair(a, hw, y, "Gun shots", b);
+    snprintf(b, sizeof b, "+%d", P.gun_pierce); stat_pair(c, hw, y, "Gun pierce", b); y += p;
+    snprintf(b, sizeof b, "+%d", P.chain_bonus); stat_pair(a, hw, y, "Chain jumps", b);
+    snprintf(b, sizeof b, "+%s", pct(sid() == SID_BLUEFULL ? 0.10f : 0)); stat_pair(c, hw, y, "Freeze", b);
 }
 
 // ---- pause menu Equipment window (0.8.3): three columns you can move through, the highlighted item described in
@@ -8843,7 +8947,7 @@ static void draw_overlays(void)
                 else { char t[72]; scale_text(u->desc, (float)(cur + 1), t, sizeof t); snprintf(line2, sizeof line2, "Total %s", t); }   // 0.9.32
             } else {
                 nm = c == CH_MONOMATE ? "Monomate" : XSTR(MESETA_CHOICE) " Meseta";
-                snprintf(line2, sizeof line2, "%s", c == CH_MONOMATE ? "Restore " XSTR(CFG_MONOMATE_HEAL) " HP" : "Take " XSTR(MESETA_CHOICE) " meseta");
+                if (c == CH_MONOMATE) snprintf(line2, sizeof line2, "Restore %d HP", (int)monomate_heal()); else snprintf(line2, sizeof line2, "Take " XSTR(MESETA_CHOICE) " meseta");
             }
             // the item's palette icon on the left (PSO hex / unit pictogram)
             int ic = c < NUM_ITEMS ? item_icon_lv(c, cur + 1, 0, 1) : c < NUM_ITEMS + NUM_UNITS ? unit_icon_lv(c - NUM_ITEMS, cur + 1, 1) : -1;   // rim = tier of the level offered
@@ -9045,7 +9149,7 @@ static void draw_overlays(void)
                 break; }
             default:
                 snprintf(a, sizeof a, "%s", l->id == CH_MONOMATE ? "Monomate" : XSTR(MESETA_CHOICE) " Meseta");
-                snprintf(b, sizeof b, "%s", l->id == CH_MONOMATE ? "Restored " XSTR(CFG_MONOMATE_HEAL) " HP" : "Added to your meseta");
+                if (l->id == CH_MONOMATE) snprintf(b, sizeof b, "Restored %d HP", (int)monomate_heal()); else snprintf(b, sizeof b, "Added to your meseta");
             }
             int ic = l->kind == RB_RECIPE ? recipe_result_icon(&g_recipes[l->id], 1) : l->kind == RB_ITEM ? item_icon_lv(l->id, l->lv + l->gain, 0, 1) : l->kind == RB_UNIT ? unit_icon_lv(l->id, l->lv + l->gain, 1) : -1;
             if (ic >= 0) gfx_icon(ic, x + 40, ly + 24, 256);
@@ -9100,25 +9204,9 @@ static void draw_overlays(void)
                                         opt_on(OPT_AUTOPB) ? "PB auto: ON" : "PB auto: OFF", RGB(130, 150, 190));
             if (i == 1 && (evo_count_ready() > 0)) gfx_text_shadow(x + w - 16 - gfx_text_width("READY!"), y + 9, "READY!", COL_TIER_RED);
         }
-        // VS-style stat sheet beside the buttons: defence on the left, offence on the right
-        {   const ClassDef *c = &g_classes[s_cfg.cls];
-            int v[12] = { (int)P.maxhp, (int)(P.armor + 0.5f), (int)(P.dmg_taken * 100 + 0.5f), (int)(P.dodge * 100 + 0.5f),
-                          (int)(P.m_speed * 100 + 0.5f), (int)(P.pickup_r / 0.6f + 0.5f),
-                          (int)(P.m_wdmg * 100 + 0.5f), (int)((c->android ? P.m_trap : P.m_tdmg) * 100 + 0.5f), (int)(P.m_area * 100 + 0.5f),
-                          (int)(P.m_cd * 100 + 0.5f), (int)(P.crit * 100 + 0.5f), (int)(P.exp_mult * 100 + 0.5f) };
-            static const char *nm[12] = { "Max HP", "Armor", "Dmg taken", "Dodge", "Speed", "Pickup", "Power", "Tech", "Area", "Cooldown", "Crit", "EXP" };
-            for (int col = 0; col < 2; col++) {
-                int x = col ? 472 : 4, w = 164;   // 0.7.92: was 150 wide ("Dmg taken" / "Cooldown" ran into their values)
-                gfx_panel(x, 86, w, 160);
-                gfx_text_shadow(x + 10, 91, col ? "Offence" : "Defence", RGB(140, 160, 200));
-                for (int k = 0; k < 6; k++) {
-                    int i = col * 6 + k, y = 113 + k * 21;
-                    gfx_text(x + 10, y, i == 7 && c->android ? "Traps" : nm[i], RGB(190, 200, 220));
-                    snprintf(buf, sizeof buf, i < 2 ? "%d" : "%d%%", v[i]);
-                    gfx_text_shadow(x + w - 10 - gfx_text_width(buf), y, buf, RGB(255, 255, 255));
-                }
-            }
-        }
+        // stat sheet beside the buttons, on the full 16:9 width: you on the left, your attacks per kind on the right
+        gfx_ui(2);
+        pause_stats();
         // Equipment (full 16:9 width, so the longest names fit unsqueezed beside their icons): weapons | armor + barrier |
         // units, each row an icon cell (level pips on it, as on the HUD) + the name, selectable; Info (right): what the
         // highlighted item does at its level / form. The armor stat itself is on the Defence panel above.

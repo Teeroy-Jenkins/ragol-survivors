@@ -31,10 +31,10 @@
 // =====================================================================================================================
 //                                      Normal     Hard       Very Hard  Ultimate
 #define CFG_DIFF_BOSS_HP              { 1.3f,      2.8f,      5.7f,      11.4f }  // boss HP
-#define CFG_DIFF_BOSS_DMG             { 1.4f,      1.6f,      1.8f,      2.0f }   // boss damage: every attack in group 2
+#define CFG_DIFF_BOSS_DMG             { 1.4f,      1.6f,      1.8f,      2.4f }   // boss damage: every attack in group 2
 #define CFG_DIFF_HP                   { 1.3f,      2.4f,      4.0f,      6.5f }   // enemy HP
 #define CFG_DIFF_DMG                  { 1.1f,      1.6f,      2.2f,      2.8f }   // enemy damage
-#define CFG_DIFF_REWARD               { 1.0f,      1.5f,      2.2f,      3.0f }   // EXP and meseta
+#define CFG_DIFF_REWARD               { 1.0f,      1.5f,      2.2f,      2.5f }   // EXP and meseta
 
 // Growth over a run: enemy HP x (1 + minutes x A + minutes^2 x B), damage x (1 + minutes x C). Boss HP does not grow
 #define CFG_ENEMY_HP_PER_MIN          0.34f       // A
@@ -64,9 +64,9 @@
 // To change a whole boss at once, change its damage in data.c (Dark Falz: the "falz1" row counts for all his forms).
 
 // Dragon / Sil Dragon (also when it comes back in Endless)
-#define CFG_ATK_DRAGON_BREATH         0.50f       // breath fan, each fireball (Ultimate: each ice shard)
-#define CFG_ATK_DRAGON_DIVE           1.80f       // dive down the red lane
-#define CFG_ATK_DRAGON_TOUCH          0.90f       // touching it outside a dive
+#define CFG_ATK_DRAGON_BREATH         0.60f       // breath fan, each fireball (Ultimate: each ice shard)
+#define CFG_ATK_DRAGON_DIVE           3.50f       // dive down the red lane
+#define CFG_ATK_DRAGON_TOUCH          1.00f       // touching it outside a dive
 
 // De Rol Le / Dal Ra Lie
 #define CFG_ATK_DRL_BEAM              0.90f       // beam across the raft
@@ -296,8 +296,12 @@
 #define CFG_FREEZE_PASS_R             40.0f       // Gibarta Lv.30 and Ice Staff: Dagon: a frozen enemy's death freezes others this close
 
 // FOnewm: every element cast adds a stack
-#define CFG_FLOW_AREA                 0.02f       // + this share of technique area per stack (5 at most)
+#define CFG_FLOW_AREA                 0.04f       // + this share of technique area per stack (5 at most)
 #define CFG_FLOW_T                    1.0f        // a stack lasts this long
+
+// Area (how big attacks are; each item's own size is in data.c)
+#define CFG_HUNTER_AREA               0.20f       // Hunters: + this share of melee area
+#define CFG_SPIRAL_REACH              0.80f       // Gifoie and Magical Piece: spirals go this share of the way to the top of the screen at most
 
 
 // =====================================================================================================================
@@ -371,6 +375,8 @@
 #define CFG_ARMOR_DFP_LV              0.5f        // armor points per armor level
 #define CFG_BARRIER_DFP_LV            0.25f       //   per barrier level
 #define CFG_LEGS_SPEED                0.04f       // Legs: + this share of move speed per level
+#define CFG_TP_AREA                   0.0375f     // TP: + this share of technique area per level (its text is in data.c)
+#define CFG_GRAND_AREA                0.0225f     // Grand Armor: + this share of melee area per level, Black Hound Cuirass x1.25 (texts in data.c)
 #define CFG_SECID_UNIT_W              5           // your Section ID's units are offered more often (added to 16 for new, 22 for owned)
 
 // Sacred Cloth
@@ -485,7 +491,7 @@
 #define CFG_MAT_DEF                   0.025f      // less damage taken
 #define CFG_MAT_EVADE                 0.025f      // dodge
 #define CFG_MAT_LUCK                  0.02f       // crit and rare chance
-#define CFG_MAT_TP                    0.04f       // area
+#define CFG_MAT_TP                    0.02f       // area (its text is in data.c)
 // Price of the next one = base price (g_mats in data.c) x MULT x GROWTH ^ how many you own
 #define CFG_MAT_COST_MULT             0.5f
 #define CFG_MAT_COST_GROWTH           1.35f
@@ -532,10 +538,14 @@
 #define CFG_MONOMATE_LOW_HP_MULT      1.5f        //   ... x this ...
 #define CFG_MONOMATE_LOW_HP_FRAC      0.35f       //   ... at this share of your max HP and below
 #define CFG_MONOMATE_COOLDOWN         25.0f       // after you pick one up, none drops for this long
-#define CFG_MONOMATE_HEAL             30          // HP it restores
+#define CFG_MONOMATE_HEAL             0.35f       // it restores this share of your max HP ...
+#define CFG_MONOMATE_HEAL_MIN         30          //   ... but never less than this many HP
 #ifndef CFG_MONOGRINDER_CHANCE
 #define CFG_MONOGRINDER_CHANCE        0.12f       // chance that it also levels one of your items (MONOGRINDER)
 #endif
+// Per difficulty, x both chances (on top of the class numbers below)
+//                                    Normal     Hard       Very Hard  Ultimate
+#define CFG_MONOMATE_DIFF_MULT        { 1.0f,      1.3f,      1.6f,      2.0f }
 // Per class, x both chances
 //                                  HUmar HUnewearl HUcast HUcaseal RAmar RAmarl RAcast RAcaseal FOmar FOmarl FOnewm FOnewearl
 #define CFG_MONOMATE_CLASS_MULT    { 1.0f, 1.0f,     2.0f,  2.0f,    1.0f, 1.0f,  2.0f,  2.0f,    1.0f, 1.0f,  1.0f,  1.0f }
